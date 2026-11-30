@@ -4,10 +4,12 @@ All URIs are relative to *https://papi.binance.com*
 
 Method        | HTTP request  | Description
 ------------- | ------------- | -------------
+[**CancelAllCmAlgoOpenOrders**](TradeAPI.md#CancelAllCmAlgoOpenOrders) | **Delete** /papi/v1/cm/algo/allOpenOrders | Cancel All CM Algo Open Orders (TRADE)
 [**CancelAllCmOpenConditionalOrders**](TradeAPI.md#CancelAllCmOpenConditionalOrders) | **Delete** /papi/v1/cm/conditional/allOpenOrders | Cancel All CM Open Conditional Orders (TRADE)
 [**CancelAllCmOpenOrders**](TradeAPI.md#CancelAllCmOpenOrders) | **Delete** /papi/v1/cm/allOpenOrders | Cancel All CM Open Orders (TRADE)
 [**CancelAllUmAlgoOpenOrders**](TradeAPI.md#CancelAllUmAlgoOpenOrders) | **Delete** /papi/v1/um/algo/allOpenOrders | Cancel All UM Algo Open Orders (TRADE)
 [**CancelAllUmOpenOrders**](TradeAPI.md#CancelAllUmOpenOrders) | **Delete** /papi/v1/um/allOpenOrders | Cancel All UM Open Orders (TRADE)
+[**CancelCmAlgoOrder**](TradeAPI.md#CancelCmAlgoOrder) | **Delete** /papi/v1/cm/algo/order | Cancel CM Algo Order (TRADE)
 [**CancelCmConditionalOrder**](TradeAPI.md#CancelCmConditionalOrder) | **Delete** /papi/v1/cm/conditional/order | Cancel CM Conditional Order (TRADE)
 [**CancelCmOrder**](TradeAPI.md#CancelCmOrder) | **Delete** /papi/v1/cm/order | Cancel CM Order (TRADE)
 [**CancelMarginAccountAllOpenOrdersOnASymbol**](TradeAPI.md#CancelMarginAccountAllOpenOrdersOnASymbol) | **Delete** /papi/v1/margin/allOpenOrders | Cancel Margin Account All Open Orders on a Symbol (TRADE)
@@ -26,6 +28,7 @@ Method        | HTTP request  | Description
 [**MarginAccountTradeList**](TradeAPI.md#MarginAccountTradeList) | **Get** /papi/v1/margin/myTrades | Margin Account Trade List (USER_DATA)
 [**ModifyCmOrder**](TradeAPI.md#ModifyCmOrder) | **Put** /papi/v1/cm/order | Modify CM Order (TRADE)
 [**ModifyUmOrder**](TradeAPI.md#ModifyUmOrder) | **Put** /papi/v1/um/order | Modify UM Order (TRADE)
+[**NewCmAlgoOrder**](TradeAPI.md#NewCmAlgoOrder) | **Post** /papi/v1/cm/algo/order | New CM Algo Order (TRADE)
 [**NewCmConditionalOrder**](TradeAPI.md#NewCmConditionalOrder) | **Post** /papi/v1/cm/conditional/order | New CM Conditional Order (TRADE)
 [**NewCmOrder**](TradeAPI.md#NewCmOrder) | **Post** /papi/v1/cm/order | New CM Order (TRADE)
 [**NewMarginOrder**](TradeAPI.md#NewMarginOrder) | **Post** /papi/v1/margin/order | New Margin Order (TRADE)
@@ -33,15 +36,18 @@ Method        | HTTP request  | Description
 [**NewUmOrder**](TradeAPI.md#NewUmOrder) | **Post** /papi/v1/um/order | New UM Order (TRADE)
 [**QueryAllCmConditionalOrders**](TradeAPI.md#QueryAllCmConditionalOrders) | **Get** /papi/v1/cm/conditional/allOrders | Query All CM Conditional Orders (USER_DATA)
 [**QueryAllCmOrders**](TradeAPI.md#QueryAllCmOrders) | **Get** /papi/v1/cm/allOrders | Query All CM Orders (USER_DATA)
+[**QueryAllCurrentCmOpenAlgoOrders**](TradeAPI.md#QueryAllCurrentCmOpenAlgoOrders) | **Get** /papi/v1/cm/algo/openAlgoOrders | Query All Current CM Open Algo Orders (USER_DATA)
 [**QueryAllCurrentCmOpenConditionalOrders**](TradeAPI.md#QueryAllCurrentCmOpenConditionalOrders) | **Get** /papi/v1/cm/conditional/openOrders | Query All Current CM Open Conditional Orders (USER_DATA)
 [**QueryAllCurrentCmOpenOrders**](TradeAPI.md#QueryAllCurrentCmOpenOrders) | **Get** /papi/v1/cm/openOrders | Query All Current CM Open Orders (USER_DATA)
 [**QueryAllCurrentUmOpenAlgoOrders**](TradeAPI.md#QueryAllCurrentUmOpenAlgoOrders) | **Get** /papi/v1/um/algo/openAlgoOrders | Query All Current UM Open Algo Orders (USER_DATA)
 [**QueryAllCurrentUmOpenOrders**](TradeAPI.md#QueryAllCurrentUmOpenOrders) | **Get** /papi/v1/um/openOrders | Query All Current UM Open Orders (USER_DATA)
 [**QueryAllMarginAccountOrders**](TradeAPI.md#QueryAllMarginAccountOrders) | **Get** /papi/v1/margin/allOrders | Query All Margin Account Orders (USER_DATA)
 [**QueryAllUmOrders**](TradeAPI.md#QueryAllUmOrders) | **Get** /papi/v1/um/allOrders | Query All UM Orders (USER_DATA)
+[**QueryCmAlgoOrderHistory**](TradeAPI.md#QueryCmAlgoOrderHistory) | **Get** /papi/v1/cm/algo/allAlgoOrders | Query CM Algo Order History (USER_DATA)
 [**QueryCmConditionalOrderHistory**](TradeAPI.md#QueryCmConditionalOrderHistory) | **Get** /papi/v1/cm/conditional/orderHistory | Query CM Conditional Order History (USER_DATA)
 [**QueryCmModifyOrderHistory**](TradeAPI.md#QueryCmModifyOrderHistory) | **Get** /papi/v1/cm/orderAmendment | Query CM Modify Order History (TRADE)
 [**QueryCmOrder**](TradeAPI.md#QueryCmOrder) | **Get** /papi/v1/cm/order | Query CM Order (USER_DATA)
+[**QueryCurrentCmOpenAlgoOrder**](TradeAPI.md#QueryCurrentCmOpenAlgoOrder) | **Get** /papi/v1/cm/algo/algoOrder | Query Current CM Open Algo Order (USER_DATA)
 [**QueryCurrentCmOpenConditionalOrder**](TradeAPI.md#QueryCurrentCmOpenConditionalOrder) | **Get** /papi/v1/cm/conditional/openOrder | Query Current CM Open Conditional Order (USER_DATA)
 [**QueryCurrentCmOpenOrder**](TradeAPI.md#QueryCurrentCmOpenOrder) | **Get** /papi/v1/cm/openOrder | Query Current CM Open Order (USER_DATA)
 [**QueryCurrentMarginOpenOrder**](TradeAPI.md#QueryCurrentMarginOpenOrder) | **Get** /papi/v1/margin/openOrders | Query Current Margin Open Order (USER_DATA)
@@ -60,6 +66,76 @@ Method        | HTTP request  | Description
 [**ToggleBnbBurnOnUmFuturesTrade**](TradeAPI.md#ToggleBnbBurnOnUmFuturesTrade) | **Post** /papi/v1/um/feeBurn | Toggle BNB Burn On UM Futures Trade (TRADE)
 [**UmAccountTradeList**](TradeAPI.md#UmAccountTradeList) | **Get** /papi/v1/um/userTrades | UM Account Trade List (USER_DATA)
 [**UmPositionAdlQuantileEstimation**](TradeAPI.md#UmPositionAdlQuantileEstimation) | **Get** /papi/v1/um/adlQuantile | UM Position ADL Quantile Estimation (USER_DATA)
+
+
+## CancelAllCmAlgoOpenOrders
+
+> CancelAllCmAlgoOpenOrdersResponse CancelAllCmAlgoOpenOrders(ctx).Symbol(symbol).RecvWindow(recvWindow).Execute()
+
+Cancel All CM Algo Open Orders (TRADE)
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+
+	models "github.com/binance/binance-connector-go/clients/derivativestradingportfoliomargin"
+	"github.com/binance/binance-connector-go/common/v2/common"
+)
+
+func main() {
+	symbol := "BTCUSD_PERP" // string | Symbol
+	recvWindow := int64(5000) // int64 |  (optional)
+
+	configuration := common.NewConfigurationRestAPI(
+		common.WithBasePath(common.SpotRestApiProdUrl),
+		common.WithApiKey("Your API Key"),
+		common.WithApiSecret("Your API Secret"),
+	)
+	apiClient := models.NewBinanceDerivativesTradingPortfolioMarginClient(models.WithRestAPI(configuration))
+
+	resp, err := apiClient.RestApi.TradeAPI.CancelAllCmAlgoOpenOrders(context.Background()).Symbol(symbol).RecvWindow(recvWindow).Execute()
+	if err != nil {
+		log.Println(os.Stderr, "Error when calling `TradeAPI.CancelAllCmAlgoOpenOrders``: %v\n", err)
+		return
+	}
+
+	// response from `CancelAllCmAlgoOpenOrders`: CancelAllCmAlgoOpenOrdersResponse
+	rateLimitsValue, _ := json.MarshalIndent(resp.RateLimits, "", "  ")
+	log.Printf("Rate limits: %s\n", string(rateLimitsValue))
+
+	dataValue, _ := json.MarshalIndent(resp.Data, "", "  ")
+	log.Printf("Response: %s\n", string(dataValue))
+}
+```
+
+### Path Parameters
+
+Name          | Type          | Description   | Notes
+------------- | ------------- | ------------- | -------------
+ **symbol** | **string** | Symbol | 
+ **recvWindow** | **int64** |  | 
+
+### Return type
+
+[**CancelAllCmAlgoOpenOrdersResponse**](CancelAllCmAlgoOpenOrdersResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Accept**: application/json
+
+[[Back to README]](../../../README.md)
 
 
 ## CancelAllCmOpenConditionalOrders
@@ -330,6 +406,78 @@ Name          | Type          | Description   | Notes
 ### Return type
 
 [**CancelAllUmOpenOrdersResponse**](CancelAllUmOpenOrdersResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Accept**: application/json
+
+[[Back to README]](../../../README.md)
+
+
+## CancelCmAlgoOrder
+
+> CancelCmAlgoOrderResponse CancelCmAlgoOrder(ctx).AlgoId(algoId).ClientAlgoId(clientAlgoId).RecvWindow(recvWindow).Execute()
+
+Cancel CM Algo Order (TRADE)
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+
+	models "github.com/binance/binance-connector-go/clients/derivativestradingportfoliomargin"
+	"github.com/binance/binance-connector-go/common/v2/common"
+)
+
+func main() {
+	algoId := int64(2146760) // int64 | Algo order ID (optional)
+	clientAlgoId := "6B2I9XVcJpCjqPAJ4YoFX7" // string | Client algo order ID (optional)
+	recvWindow := int64(5000) // int64 |  (optional)
+
+	configuration := common.NewConfigurationRestAPI(
+		common.WithBasePath(common.SpotRestApiProdUrl),
+		common.WithApiKey("Your API Key"),
+		common.WithApiSecret("Your API Secret"),
+	)
+	apiClient := models.NewBinanceDerivativesTradingPortfolioMarginClient(models.WithRestAPI(configuration))
+
+	resp, err := apiClient.RestApi.TradeAPI.CancelCmAlgoOrder(context.Background()).AlgoId(algoId).ClientAlgoId(clientAlgoId).RecvWindow(recvWindow).Execute()
+	if err != nil {
+		log.Println(os.Stderr, "Error when calling `TradeAPI.CancelCmAlgoOrder``: %v\n", err)
+		return
+	}
+
+	// response from `CancelCmAlgoOrder`: CancelCmAlgoOrderResponse
+	rateLimitsValue, _ := json.MarshalIndent(resp.RateLimits, "", "  ")
+	log.Printf("Rate limits: %s\n", string(rateLimitsValue))
+
+	dataValue, _ := json.MarshalIndent(resp.Data, "", "  ")
+	log.Printf("Response: %s\n", string(dataValue))
+}
+```
+
+### Path Parameters
+
+Name          | Type          | Description   | Notes
+------------- | ------------- | ------------- | -------------
+ **algoId** | **int64** | Algo order ID | 
+ **clientAlgoId** | **string** | Client algo order ID | 
+ **recvWindow** | **int64** |  | 
+
+### Return type
+
+[**CancelCmAlgoOrderResponse**](CancelCmAlgoOrderResponse.md)
 
 ### Authorization
 
@@ -1706,6 +1854,112 @@ No authorization required
 [[Back to README]](../../../README.md)
 
 
+## NewCmAlgoOrder
+
+> NewCmAlgoOrderResponse NewCmAlgoOrder(ctx).AlgoType(algoType).Symbol(symbol).Side(side).Type(type_).PositionSide(positionSide).TimeInForce(timeInForce).Quantity(quantity).Price(price).TriggerPrice(triggerPrice).WorkingType(workingType).PriceMatch(priceMatch).ClosePosition(closePosition).PriceProtect(priceProtect).ReduceOnly(reduceOnly).ActivatePrice(activatePrice).CallbackRate(callbackRate).ClientAlgoId(clientAlgoId).NewOrderRespType(newOrderRespType).SelfTradePreventionMode(selfTradePreventionMode).RecvWindow(recvWindow).Execute()
+
+New CM Algo Order (TRADE)
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+
+	models "github.com/binance/binance-connector-go/clients/derivativestradingportfoliomargin"
+	"github.com/binance/binance-connector-go/common/v2/common"
+)
+
+func main() {
+	algoType := models.NewUmAlgoOrderAlgoTypeParameterConditional // NewUmAlgoOrderAlgoTypeParameter | Only support `CONDITIONAL`
+	symbol := "BTCUSD_PERP" // string | 
+	side := models.NewUmAlgoOrderSideParameterBuy // NewUmAlgoOrderSideParameter | 
+	type_ := models.NewUmAlgoOrderTypeParameterStop // NewUmAlgoOrderTypeParameter | Conditional order type
+	positionSide := models.NewCmConditionalOrderPositionSideParameterBoth // NewCmConditionalOrderPositionSideParameter | Default `BOTH` for One-way Mode; `LONG` or `SHORT` for Hedge Mode (optional)
+	timeInForce := models.NewCmAlgoOrderTimeInForceParameterIoc // NewCmAlgoOrderTimeInForceParameter |  (optional)
+	quantity := float64(1) // float64 | Order quantity measured by contract number. Cannot be sent with `closePosition`=`true`(Close-All) (optional)
+	price := float64(750.000) // float64 | Order price (optional)
+	triggerPrice := float64(750.000) // float64 | Trigger price (optional)
+	workingType := models.NewUmAlgoOrderWorkingTypeParameterMarkPrice // NewUmAlgoOrderWorkingTypeParameter | Trigger price type. Default `CONTRACT_PRICE` (optional)
+	priceMatch := models.NewUmAlgoOrderPriceMatchParameterOpponent // NewUmAlgoOrderPriceMatchParameter | Can't be passed together with `price` (optional)
+	closePosition := models.ChangeAutoRepayFuturesStatusAutoRepayParameterTrue // ChangeAutoRepayFuturesStatusAutoRepayParameter | Close-All, used with `STOP_MARKET` or `TAKE_PROFIT_MARKET`. (optional)
+	priceProtect := models.ChangeAutoRepayFuturesStatusAutoRepayParameterTrue // ChangeAutoRepayFuturesStatusAutoRepayParameter | Price protection. Default `false` (optional)
+	reduceOnly := models.ChangeAutoRepayFuturesStatusAutoRepayParameterTrue // ChangeAutoRepayFuturesStatusAutoRepayParameter | Cannot be sent in Hedge Mode; cannot be sent with `closePosition`=`true` (optional)
+	activatePrice := float64(700) // float64 | Used with `TRAILING_STOP_MARKET`, default as latest price (optional)
+	callbackRate := float64(1) // float64 | Used with `TRAILING_STOP_MARKET`, min 0.1, max 20 (1 = 1%) (optional)
+	clientAlgoId := "6B2I9XVcJpCjqPAJ4YoFX7" // string | Unique id among open orders. Auto-generated if not sent (optional)
+	newOrderRespType := models.NewCmOrderNewOrderRespTypeParameterAck // NewCmOrderNewOrderRespTypeParameter |  (optional)
+	selfTradePreventionMode := models.NewUmAlgoOrderSelfTradePreventionModeParameterNone // NewUmAlgoOrderSelfTradePreventionModeParameter |  (optional)
+	recvWindow := int64(5000) // int64 |  (optional)
+
+	configuration := common.NewConfigurationRestAPI(
+		common.WithBasePath(common.SpotRestApiProdUrl),
+		common.WithApiKey("Your API Key"),
+		common.WithApiSecret("Your API Secret"),
+	)
+	apiClient := models.NewBinanceDerivativesTradingPortfolioMarginClient(models.WithRestAPI(configuration))
+
+	resp, err := apiClient.RestApi.TradeAPI.NewCmAlgoOrder(context.Background()).AlgoType(algoType).Symbol(symbol).Side(side).Type(type_).PositionSide(positionSide).TimeInForce(timeInForce).Quantity(quantity).Price(price).TriggerPrice(triggerPrice).WorkingType(workingType).PriceMatch(priceMatch).ClosePosition(closePosition).PriceProtect(priceProtect).ReduceOnly(reduceOnly).ActivatePrice(activatePrice).CallbackRate(callbackRate).ClientAlgoId(clientAlgoId).NewOrderRespType(newOrderRespType).SelfTradePreventionMode(selfTradePreventionMode).RecvWindow(recvWindow).Execute()
+	if err != nil {
+		log.Println(os.Stderr, "Error when calling `TradeAPI.NewCmAlgoOrder``: %v\n", err)
+		return
+	}
+
+	// response from `NewCmAlgoOrder`: NewCmAlgoOrderResponse
+	rateLimitsValue, _ := json.MarshalIndent(resp.RateLimits, "", "  ")
+	log.Printf("Rate limits: %s\n", string(rateLimitsValue))
+
+	dataValue, _ := json.MarshalIndent(resp.Data, "", "  ")
+	log.Printf("Response: %s\n", string(dataValue))
+}
+```
+
+### Path Parameters
+
+Name          | Type          | Description   | Notes
+------------- | ------------- | ------------- | -------------
+ **algoType** | [**NewUmAlgoOrderAlgoTypeParameter**](NewUmAlgoOrderAlgoTypeParameter.md) | Only support &#x60;CONDITIONAL&#x60; | 
+ **symbol** | **string** |  | 
+ **side** | [**NewUmAlgoOrderSideParameter**](NewUmAlgoOrderSideParameter.md) |  | 
+ **type_** | [**NewUmAlgoOrderTypeParameter**](NewUmAlgoOrderTypeParameter.md) | Conditional order type | 
+ **positionSide** | [**NewCmConditionalOrderPositionSideParameter**](NewCmConditionalOrderPositionSideParameter.md) | Default &#x60;BOTH&#x60; for One-way Mode; &#x60;LONG&#x60; or &#x60;SHORT&#x60; for Hedge Mode | 
+ **timeInForce** | [**NewCmAlgoOrderTimeInForceParameter**](NewCmAlgoOrderTimeInForceParameter.md) |  | 
+ **quantity** | **float64** | Order quantity measured by contract number. Cannot be sent with &#x60;closePosition&#x60;&#x3D;&#x60;true&#x60;(Close-All) | 
+ **price** | **float64** | Order price | 
+ **triggerPrice** | **float64** | Trigger price | 
+ **workingType** | [**NewUmAlgoOrderWorkingTypeParameter**](NewUmAlgoOrderWorkingTypeParameter.md) | Trigger price type. Default &#x60;CONTRACT_PRICE&#x60; | 
+ **priceMatch** | [**NewUmAlgoOrderPriceMatchParameter**](NewUmAlgoOrderPriceMatchParameter.md) | Can&#39;t be passed together with &#x60;price&#x60; | 
+ **closePosition** | [**ChangeAutoRepayFuturesStatusAutoRepayParameter**](ChangeAutoRepayFuturesStatusAutoRepayParameter.md) | Close-All, used with &#x60;STOP_MARKET&#x60; or &#x60;TAKE_PROFIT_MARKET&#x60;. | 
+ **priceProtect** | [**ChangeAutoRepayFuturesStatusAutoRepayParameter**](ChangeAutoRepayFuturesStatusAutoRepayParameter.md) | Price protection. Default &#x60;false&#x60; | 
+ **reduceOnly** | [**ChangeAutoRepayFuturesStatusAutoRepayParameter**](ChangeAutoRepayFuturesStatusAutoRepayParameter.md) | Cannot be sent in Hedge Mode; cannot be sent with &#x60;closePosition&#x60;&#x3D;&#x60;true&#x60; | 
+ **activatePrice** | **float64** | Used with &#x60;TRAILING_STOP_MARKET&#x60;, default as latest price | 
+ **callbackRate** | **float64** | Used with &#x60;TRAILING_STOP_MARKET&#x60;, min 0.1, max 20 (1 &#x3D; 1%) | 
+ **clientAlgoId** | **string** | Unique id among open orders. Auto-generated if not sent | 
+ **newOrderRespType** | [**NewCmOrderNewOrderRespTypeParameter**](NewCmOrderNewOrderRespTypeParameter.md) |  | 
+ **selfTradePreventionMode** | [**NewUmAlgoOrderSelfTradePreventionModeParameter**](NewUmAlgoOrderSelfTradePreventionModeParameter.md) |  | 
+ **recvWindow** | **int64** |  | 
+
+### Return type
+
+[**NewCmAlgoOrderResponse**](NewCmAlgoOrderResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Accept**: application/json
+
+[[Back to README]](../../../README.md)
+
+
 ## NewCmConditionalOrder
 
 > NewCmConditionalOrderResponse NewCmConditionalOrder(ctx).Symbol(symbol).Side(side).StrategyType(strategyType).PositionSide(positionSide).TimeInForce(timeInForce).Quantity(quantity).ReduceOnly(reduceOnly).Price(price).WorkingType(workingType).PriceProtect(priceProtect).NewClientStrategyId(newClientStrategyId).StopPrice(stopPrice).ActivationPrice(activationPrice).CallbackRate(callbackRate).RecvWindow(recvWindow).Execute()
@@ -2348,6 +2602,80 @@ No authorization required
 [[Back to README]](../../../README.md)
 
 
+## QueryAllCurrentCmOpenAlgoOrders
+
+> QueryAllCurrentCmOpenAlgoOrdersResponse QueryAllCurrentCmOpenAlgoOrders(ctx).AlgoType(algoType).Symbol(symbol).AlgoId(algoId).RecvWindow(recvWindow).Execute()
+
+Query All Current CM Open Algo Orders (USER_DATA)
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+
+	models "github.com/binance/binance-connector-go/clients/derivativestradingportfoliomargin"
+	"github.com/binance/binance-connector-go/common/v2/common"
+)
+
+func main() {
+	algoType := "CONDITIONAL" // string |  (optional)
+	symbol := "BTCUSD_PERP" // string |  (optional)
+	algoId := int64(2146760) // int64 |  (optional)
+	recvWindow := int64(5000) // int64 |  (optional)
+
+	configuration := common.NewConfigurationRestAPI(
+		common.WithBasePath(common.SpotRestApiProdUrl),
+		common.WithApiKey("Your API Key"),
+		common.WithApiSecret("Your API Secret"),
+	)
+	apiClient := models.NewBinanceDerivativesTradingPortfolioMarginClient(models.WithRestAPI(configuration))
+
+	resp, err := apiClient.RestApi.TradeAPI.QueryAllCurrentCmOpenAlgoOrders(context.Background()).AlgoType(algoType).Symbol(symbol).AlgoId(algoId).RecvWindow(recvWindow).Execute()
+	if err != nil {
+		log.Println(os.Stderr, "Error when calling `TradeAPI.QueryAllCurrentCmOpenAlgoOrders``: %v\n", err)
+		return
+	}
+
+	// response from `QueryAllCurrentCmOpenAlgoOrders`: QueryAllCurrentCmOpenAlgoOrdersResponse
+	rateLimitsValue, _ := json.MarshalIndent(resp.RateLimits, "", "  ")
+	log.Printf("Rate limits: %s\n", string(rateLimitsValue))
+
+	dataValue, _ := json.MarshalIndent(resp.Data, "", "  ")
+	log.Printf("Response: %s\n", string(dataValue))
+}
+```
+
+### Path Parameters
+
+Name          | Type          | Description   | Notes
+------------- | ------------- | ------------- | -------------
+ **algoType** | **string** |  | 
+ **symbol** | **string** |  | 
+ **algoId** | **int64** |  | 
+ **recvWindow** | **int64** |  | 
+
+### Return type
+
+[**QueryAllCurrentCmOpenAlgoOrdersResponse**](QueryAllCurrentCmOpenAlgoOrdersResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Accept**: application/json
+
+[[Back to README]](../../../README.md)
+
+
 ## QueryAllCurrentCmOpenConditionalOrders
 
 > QueryAllCurrentCmOpenConditionalOrdersResponse QueryAllCurrentCmOpenConditionalOrders(ctx).Symbol(symbol).RecvWindow(recvWindow).Execute()
@@ -2790,6 +3118,84 @@ No authorization required
 [[Back to README]](../../../README.md)
 
 
+## QueryCmAlgoOrderHistory
+
+> QueryCmAlgoOrderHistoryResponse QueryCmAlgoOrderHistory(ctx).Symbol(symbol).AlgoId(algoId).StartTime(startTime).EndTime(endTime).Limit(limit).RecvWindow(recvWindow).Execute()
+
+Query CM Algo Order History (USER_DATA)
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+
+	models "github.com/binance/binance-connector-go/clients/derivativestradingportfoliomargin"
+	"github.com/binance/binance-connector-go/common/v2/common"
+)
+
+func main() {
+	symbol := "BTCUSD_PERP" // string | 
+	algoId := int64(2146760) // int64 | Only return orders >= this algoId (optional)
+	startTime := int64(1770130294138) // int64 |  (optional)
+	endTime := int64(1770736694138) // int64 |  (optional)
+	limit := int64(500) // int64 | Default 500; max 1000 (optional)
+	recvWindow := int64(5000) // int64 |  (optional)
+
+	configuration := common.NewConfigurationRestAPI(
+		common.WithBasePath(common.SpotRestApiProdUrl),
+		common.WithApiKey("Your API Key"),
+		common.WithApiSecret("Your API Secret"),
+	)
+	apiClient := models.NewBinanceDerivativesTradingPortfolioMarginClient(models.WithRestAPI(configuration))
+
+	resp, err := apiClient.RestApi.TradeAPI.QueryCmAlgoOrderHistory(context.Background()).Symbol(symbol).AlgoId(algoId).StartTime(startTime).EndTime(endTime).Limit(limit).RecvWindow(recvWindow).Execute()
+	if err != nil {
+		log.Println(os.Stderr, "Error when calling `TradeAPI.QueryCmAlgoOrderHistory``: %v\n", err)
+		return
+	}
+
+	// response from `QueryCmAlgoOrderHistory`: QueryCmAlgoOrderHistoryResponse
+	rateLimitsValue, _ := json.MarshalIndent(resp.RateLimits, "", "  ")
+	log.Printf("Rate limits: %s\n", string(rateLimitsValue))
+
+	dataValue, _ := json.MarshalIndent(resp.Data, "", "  ")
+	log.Printf("Response: %s\n", string(dataValue))
+}
+```
+
+### Path Parameters
+
+Name          | Type          | Description   | Notes
+------------- | ------------- | ------------- | -------------
+ **symbol** | **string** |  | 
+ **algoId** | **int64** | Only return orders &gt;&#x3D; this algoId | 
+ **startTime** | **int64** |  | 
+ **endTime** | **int64** |  | 
+ **limit** | **int64** | Default 500; max 1000 | 
+ **recvWindow** | **int64** |  | 
+
+### Return type
+
+[**QueryCmAlgoOrderHistoryResponse**](QueryCmAlgoOrderHistoryResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Accept**: application/json
+
+[[Back to README]](../../../README.md)
+
+
 ## QueryCmConditionalOrderHistory
 
 > QueryCmConditionalOrderHistoryResponse QueryCmConditionalOrderHistory(ctx).Symbol(symbol).StrategyId(strategyId).NewClientStrategyId(newClientStrategyId).RecvWindow(recvWindow).Execute()
@@ -3006,6 +3412,78 @@ Name          | Type          | Description   | Notes
 ### Return type
 
 [**QueryCmOrderResponse**](QueryCmOrderResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Accept**: application/json
+
+[[Back to README]](../../../README.md)
+
+
+## QueryCurrentCmOpenAlgoOrder
+
+> QueryCurrentCmOpenAlgoOrderResponse QueryCurrentCmOpenAlgoOrder(ctx).AlgoId(algoId).ClientAlgoId(clientAlgoId).RecvWindow(recvWindow).Execute()
+
+Query Current CM Open Algo Order (USER_DATA)
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+
+	models "github.com/binance/binance-connector-go/clients/derivativestradingportfoliomargin"
+	"github.com/binance/binance-connector-go/common/v2/common"
+)
+
+func main() {
+	algoId := int64(2146760) // int64 | Algo order ID (optional)
+	clientAlgoId := "6B2I9XVcJpCjqPAJ4YoFX7" // string | Client algo order ID (optional)
+	recvWindow := int64(5000) // int64 |  (optional)
+
+	configuration := common.NewConfigurationRestAPI(
+		common.WithBasePath(common.SpotRestApiProdUrl),
+		common.WithApiKey("Your API Key"),
+		common.WithApiSecret("Your API Secret"),
+	)
+	apiClient := models.NewBinanceDerivativesTradingPortfolioMarginClient(models.WithRestAPI(configuration))
+
+	resp, err := apiClient.RestApi.TradeAPI.QueryCurrentCmOpenAlgoOrder(context.Background()).AlgoId(algoId).ClientAlgoId(clientAlgoId).RecvWindow(recvWindow).Execute()
+	if err != nil {
+		log.Println(os.Stderr, "Error when calling `TradeAPI.QueryCurrentCmOpenAlgoOrder``: %v\n", err)
+		return
+	}
+
+	// response from `QueryCurrentCmOpenAlgoOrder`: QueryCurrentCmOpenAlgoOrderResponse
+	rateLimitsValue, _ := json.MarshalIndent(resp.RateLimits, "", "  ")
+	log.Printf("Rate limits: %s\n", string(rateLimitsValue))
+
+	dataValue, _ := json.MarshalIndent(resp.Data, "", "  ")
+	log.Printf("Response: %s\n", string(dataValue))
+}
+```
+
+### Path Parameters
+
+Name          | Type          | Description   | Notes
+------------- | ------------- | ------------- | -------------
+ **algoId** | **int64** | Algo order ID | 
+ **clientAlgoId** | **string** | Client algo order ID | 
+ **recvWindow** | **int64** |  | 
+
+### Return type
+
+[**QueryCurrentCmOpenAlgoOrderResponse**](QueryCurrentCmOpenAlgoOrderResponse.md)
 
 ### Authorization
 

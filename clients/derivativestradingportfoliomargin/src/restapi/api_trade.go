@@ -18,6 +18,81 @@ import (
 // TradeAPIService TradeAPI Service
 type TradeAPIService Service
 
+type ApiCancelAllCmAlgoOpenOrdersRequest struct {
+	ctx        context.Context
+	ApiService *TradeAPIService
+	symbol     *string
+	recvWindow *int64
+}
+
+// Symbol
+func (r ApiCancelAllCmAlgoOpenOrdersRequest) Symbol(symbol string) ApiCancelAllCmAlgoOpenOrdersRequest {
+	r.symbol = &symbol
+	return r
+}
+
+func (r ApiCancelAllCmAlgoOpenOrdersRequest) RecvWindow(recvWindow int64) ApiCancelAllCmAlgoOpenOrdersRequest {
+	r.recvWindow = &recvWindow
+	return r
+}
+
+func (r ApiCancelAllCmAlgoOpenOrdersRequest) Execute() (*common.RestApiResponse[models.CancelAllCmAlgoOpenOrdersResponse], error) {
+	return r.ApiService.CancelAllCmAlgoOpenOrdersExecute(r)
+}
+
+/*
+CancelAllCmAlgoOpenOrders Cancel All CM Algo Open Orders (TRADE)
+Delete /papi/v1/cm/algo/allOpenOrders
+
+https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#cancel-all-cm-algo-open-orders
+
+@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+@param symbol -  Symbol
+@param recvWindow -
+@return ApiCancelAllCmAlgoOpenOrdersRequest
+*/
+func (a *TradeAPIService) CancelAllCmAlgoOpenOrders(ctx context.Context) ApiCancelAllCmAlgoOpenOrdersRequest {
+	return ApiCancelAllCmAlgoOpenOrdersRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return CancelAllCmAlgoOpenOrdersResponse
+func (a *TradeAPIService) CancelAllCmAlgoOpenOrdersExecute(r ApiCancelAllCmAlgoOpenOrdersRequest) (*common.RestApiResponse[models.CancelAllCmAlgoOpenOrdersResponse], error) {
+	localVarHTTPMethod := http.MethodDelete
+	localVarPath := a.client.cfg.BasePath + "/papi/v1/cm/algo/allOpenOrders"
+
+	localVarQueryParams := url.Values{}
+	localVarBodyParameters := make(map[string]interface{})
+
+	if r.symbol == nil {
+		return nil, common.ReportError("symbol is required and must be specified")
+	}
+
+	common.ParameterAddToHeaderOrQuery(localVarQueryParams, "symbol", r.symbol, "form", "")
+	if r.recvWindow != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "recvWindow", r.recvWindow, "form", "")
+	}
+
+	resp, err := SendRequest[models.CancelAllCmAlgoOpenOrdersResponse](
+		r.ctx,
+		localVarPath,
+		localVarHTTPMethod,
+		localVarQueryParams,
+		localVarBodyParameters,
+		a.client.cfg,
+		true,
+	)
+	if err != nil || resp == nil {
+		return nil, err
+	}
+
+	return resp, nil
+}
+
 type ApiCancelAllCmOpenConditionalOrdersRequest struct {
 	ctx        context.Context
 	ApiService *TradeAPIService
@@ -303,6 +378,90 @@ func (a *TradeAPIService) CancelAllUmOpenOrdersExecute(r ApiCancelAllUmOpenOrder
 	}
 
 	resp, err := SendRequest[models.CancelAllUmOpenOrdersResponse](
+		r.ctx,
+		localVarPath,
+		localVarHTTPMethod,
+		localVarQueryParams,
+		localVarBodyParameters,
+		a.client.cfg,
+		true,
+	)
+	if err != nil || resp == nil {
+		return nil, err
+	}
+
+	return resp, nil
+}
+
+type ApiCancelCmAlgoOrderRequest struct {
+	ctx          context.Context
+	ApiService   *TradeAPIService
+	algoId       *int64
+	clientAlgoId *string
+	recvWindow   *int64
+}
+
+// Algo order ID
+func (r ApiCancelCmAlgoOrderRequest) AlgoId(algoId int64) ApiCancelCmAlgoOrderRequest {
+	r.algoId = &algoId
+	return r
+}
+
+// Client algo order ID
+func (r ApiCancelCmAlgoOrderRequest) ClientAlgoId(clientAlgoId string) ApiCancelCmAlgoOrderRequest {
+	r.clientAlgoId = &clientAlgoId
+	return r
+}
+
+func (r ApiCancelCmAlgoOrderRequest) RecvWindow(recvWindow int64) ApiCancelCmAlgoOrderRequest {
+	r.recvWindow = &recvWindow
+	return r
+}
+
+func (r ApiCancelCmAlgoOrderRequest) Execute() (*common.RestApiResponse[models.CancelCmAlgoOrderResponse], error) {
+	return r.ApiService.CancelCmAlgoOrderExecute(r)
+}
+
+/*
+CancelCmAlgoOrder Cancel CM Algo Order (TRADE)
+Delete /papi/v1/cm/algo/order
+
+https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#cancel-cm-algo-order
+
+@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+@param algoId -  Algo order ID
+@param clientAlgoId -  Client algo order ID
+@param recvWindow -
+@return ApiCancelCmAlgoOrderRequest
+*/
+func (a *TradeAPIService) CancelCmAlgoOrder(ctx context.Context) ApiCancelCmAlgoOrderRequest {
+	return ApiCancelCmAlgoOrderRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return CancelCmAlgoOrderResponse
+func (a *TradeAPIService) CancelCmAlgoOrderExecute(r ApiCancelCmAlgoOrderRequest) (*common.RestApiResponse[models.CancelCmAlgoOrderResponse], error) {
+	localVarHTTPMethod := http.MethodDelete
+	localVarPath := a.client.cfg.BasePath + "/papi/v1/cm/algo/order"
+
+	localVarQueryParams := url.Values{}
+	localVarBodyParameters := make(map[string]interface{})
+
+	if r.algoId != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "algoId", r.algoId, "form", "")
+	}
+	if r.clientAlgoId != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "clientAlgoId", r.clientAlgoId, "form", "")
+	}
+	if r.recvWindow != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "recvWindow", r.recvWindow, "form", "")
+	}
+
+	resp, err := SendRequest[models.CancelCmAlgoOrderResponse](
 		r.ctx,
 		localVarPath,
 		localVarHTTPMethod,
@@ -2233,6 +2392,280 @@ func (a *TradeAPIService) ModifyUmOrderExecute(r ApiModifyUmOrderRequest) (*comm
 	return resp, nil
 }
 
+type ApiNewCmAlgoOrderRequest struct {
+	ctx                     context.Context
+	ApiService              *TradeAPIService
+	algoType                *models.NewUmAlgoOrderAlgoTypeParameter
+	symbol                  *string
+	side                    *models.NewUmAlgoOrderSideParameter
+	type_                   *models.NewUmAlgoOrderTypeParameter
+	positionSide            *models.NewCmConditionalOrderPositionSideParameter
+	timeInForce             *models.NewCmAlgoOrderTimeInForceParameter
+	quantity                *float64
+	price                   *float64
+	triggerPrice            *float64
+	workingType             *models.NewUmAlgoOrderWorkingTypeParameter
+	priceMatch              *models.NewUmAlgoOrderPriceMatchParameter
+	closePosition           *models.ChangeAutoRepayFuturesStatusAutoRepayParameter
+	priceProtect            *models.ChangeAutoRepayFuturesStatusAutoRepayParameter
+	reduceOnly              *models.ChangeAutoRepayFuturesStatusAutoRepayParameter
+	activatePrice           *float64
+	callbackRate            *float64
+	clientAlgoId            *string
+	newOrderRespType        *models.NewCmOrderNewOrderRespTypeParameter
+	selfTradePreventionMode *models.NewUmAlgoOrderSelfTradePreventionModeParameter
+	recvWindow              *int64
+}
+
+// Only support &#x60;CONDITIONAL&#x60;
+func (r ApiNewCmAlgoOrderRequest) AlgoType(algoType models.NewUmAlgoOrderAlgoTypeParameter) ApiNewCmAlgoOrderRequest {
+	r.algoType = &algoType
+	return r
+}
+
+func (r ApiNewCmAlgoOrderRequest) Symbol(symbol string) ApiNewCmAlgoOrderRequest {
+	r.symbol = &symbol
+	return r
+}
+
+func (r ApiNewCmAlgoOrderRequest) Side(side models.NewUmAlgoOrderSideParameter) ApiNewCmAlgoOrderRequest {
+	r.side = &side
+	return r
+}
+
+// Conditional order type
+func (r ApiNewCmAlgoOrderRequest) Type(type_ models.NewUmAlgoOrderTypeParameter) ApiNewCmAlgoOrderRequest {
+	r.type_ = &type_
+	return r
+}
+
+// Default &#x60;BOTH&#x60; for One-way Mode; &#x60;LONG&#x60; or &#x60;SHORT&#x60; for Hedge Mode
+func (r ApiNewCmAlgoOrderRequest) PositionSide(positionSide models.NewCmConditionalOrderPositionSideParameter) ApiNewCmAlgoOrderRequest {
+	r.positionSide = &positionSide
+	return r
+}
+
+func (r ApiNewCmAlgoOrderRequest) TimeInForce(timeInForce models.NewCmAlgoOrderTimeInForceParameter) ApiNewCmAlgoOrderRequest {
+	r.timeInForce = &timeInForce
+	return r
+}
+
+// Order quantity measured by contract number. Cannot be sent with &#x60;closePosition&#x60;&#x3D;&#x60;true&#x60;(Close-All)
+func (r ApiNewCmAlgoOrderRequest) Quantity(quantity float64) ApiNewCmAlgoOrderRequest {
+	r.quantity = &quantity
+	return r
+}
+
+// Order price
+func (r ApiNewCmAlgoOrderRequest) Price(price float64) ApiNewCmAlgoOrderRequest {
+	r.price = &price
+	return r
+}
+
+// Trigger price
+func (r ApiNewCmAlgoOrderRequest) TriggerPrice(triggerPrice float64) ApiNewCmAlgoOrderRequest {
+	r.triggerPrice = &triggerPrice
+	return r
+}
+
+// Trigger price type. Default &#x60;CONTRACT_PRICE&#x60;
+func (r ApiNewCmAlgoOrderRequest) WorkingType(workingType models.NewUmAlgoOrderWorkingTypeParameter) ApiNewCmAlgoOrderRequest {
+	r.workingType = &workingType
+	return r
+}
+
+// Can&#39;t be passed together with &#x60;price&#x60;
+func (r ApiNewCmAlgoOrderRequest) PriceMatch(priceMatch models.NewUmAlgoOrderPriceMatchParameter) ApiNewCmAlgoOrderRequest {
+	r.priceMatch = &priceMatch
+	return r
+}
+
+// Close-All, used with &#x60;STOP_MARKET&#x60; or &#x60;TAKE_PROFIT_MARKET&#x60;.
+func (r ApiNewCmAlgoOrderRequest) ClosePosition(closePosition models.ChangeAutoRepayFuturesStatusAutoRepayParameter) ApiNewCmAlgoOrderRequest {
+	r.closePosition = &closePosition
+	return r
+}
+
+// Price protection. Default &#x60;false&#x60;
+func (r ApiNewCmAlgoOrderRequest) PriceProtect(priceProtect models.ChangeAutoRepayFuturesStatusAutoRepayParameter) ApiNewCmAlgoOrderRequest {
+	r.priceProtect = &priceProtect
+	return r
+}
+
+// Cannot be sent in Hedge Mode; cannot be sent with &#x60;closePosition&#x60;&#x3D;&#x60;true&#x60;
+func (r ApiNewCmAlgoOrderRequest) ReduceOnly(reduceOnly models.ChangeAutoRepayFuturesStatusAutoRepayParameter) ApiNewCmAlgoOrderRequest {
+	r.reduceOnly = &reduceOnly
+	return r
+}
+
+// Used with &#x60;TRAILING_STOP_MARKET&#x60;, default as latest price
+func (r ApiNewCmAlgoOrderRequest) ActivatePrice(activatePrice float64) ApiNewCmAlgoOrderRequest {
+	r.activatePrice = &activatePrice
+	return r
+}
+
+// Used with &#x60;TRAILING_STOP_MARKET&#x60;, min 0.1, max 20 (1 &#x3D; 1%)
+func (r ApiNewCmAlgoOrderRequest) CallbackRate(callbackRate float64) ApiNewCmAlgoOrderRequest {
+	r.callbackRate = &callbackRate
+	return r
+}
+
+// Unique id among open orders. Auto-generated if not sent
+func (r ApiNewCmAlgoOrderRequest) ClientAlgoId(clientAlgoId string) ApiNewCmAlgoOrderRequest {
+	r.clientAlgoId = &clientAlgoId
+	return r
+}
+
+func (r ApiNewCmAlgoOrderRequest) NewOrderRespType(newOrderRespType models.NewCmOrderNewOrderRespTypeParameter) ApiNewCmAlgoOrderRequest {
+	r.newOrderRespType = &newOrderRespType
+	return r
+}
+
+func (r ApiNewCmAlgoOrderRequest) SelfTradePreventionMode(selfTradePreventionMode models.NewUmAlgoOrderSelfTradePreventionModeParameter) ApiNewCmAlgoOrderRequest {
+	r.selfTradePreventionMode = &selfTradePreventionMode
+	return r
+}
+
+func (r ApiNewCmAlgoOrderRequest) RecvWindow(recvWindow int64) ApiNewCmAlgoOrderRequest {
+	r.recvWindow = &recvWindow
+	return r
+}
+
+func (r ApiNewCmAlgoOrderRequest) Execute() (*common.RestApiResponse[models.NewCmAlgoOrderResponse], error) {
+	return r.ApiService.NewCmAlgoOrderExecute(r)
+}
+
+/*
+NewCmAlgoOrder New CM Algo Order (TRADE)
+Post /papi/v1/cm/algo/order
+
+https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#new-cm-algo-order
+
+@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+@param algoType -  Only support `CONDITIONAL`
+@param symbol -
+@param side -
+@param type_ -  Conditional order type
+@param positionSide -  Default `BOTH` for One-way Mode; `LONG` or `SHORT` for Hedge Mode
+@param timeInForce -
+@param quantity -  Order quantity measured by contract number. Cannot be sent with `closePosition`=`true`(Close-All)
+@param price -  Order price
+@param triggerPrice -  Trigger price
+@param workingType -  Trigger price type. Default `CONTRACT_PRICE`
+@param priceMatch -  Can't be passed together with `price`
+@param closePosition -  Close-All, used with `STOP_MARKET` or `TAKE_PROFIT_MARKET`.
+@param priceProtect -  Price protection. Default `false`
+@param reduceOnly -  Cannot be sent in Hedge Mode; cannot be sent with `closePosition`=`true`
+@param activatePrice -  Used with `TRAILING_STOP_MARKET`, default as latest price
+@param callbackRate -  Used with `TRAILING_STOP_MARKET`, min 0.1, max 20 (1 = 1%)
+@param clientAlgoId -  Unique id among open orders. Auto-generated if not sent
+@param newOrderRespType -
+@param selfTradePreventionMode -
+@param recvWindow -
+@return ApiNewCmAlgoOrderRequest
+*/
+func (a *TradeAPIService) NewCmAlgoOrder(ctx context.Context) ApiNewCmAlgoOrderRequest {
+	return ApiNewCmAlgoOrderRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return NewCmAlgoOrderResponse
+func (a *TradeAPIService) NewCmAlgoOrderExecute(r ApiNewCmAlgoOrderRequest) (*common.RestApiResponse[models.NewCmAlgoOrderResponse], error) {
+	localVarHTTPMethod := http.MethodPost
+	localVarPath := a.client.cfg.BasePath + "/papi/v1/cm/algo/order"
+
+	localVarQueryParams := url.Values{}
+	localVarBodyParameters := make(map[string]interface{})
+
+	if r.algoType == nil {
+		return nil, common.ReportError("algoType is required and must be specified")
+	}
+
+	if r.symbol == nil {
+		return nil, common.ReportError("symbol is required and must be specified")
+	}
+
+	if r.side == nil {
+		return nil, common.ReportError("side is required and must be specified")
+	}
+
+	if r.type_ == nil {
+		return nil, common.ReportError("type_ is required and must be specified")
+	}
+
+	common.ParameterAddToHeaderOrQuery(localVarQueryParams, "algoType", r.algoType, "form", "")
+	common.ParameterAddToHeaderOrQuery(localVarQueryParams, "symbol", r.symbol, "form", "")
+	common.ParameterAddToHeaderOrQuery(localVarQueryParams, "side", r.side, "form", "")
+	if r.positionSide != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "positionSide", r.positionSide, "form", "")
+	}
+	common.ParameterAddToHeaderOrQuery(localVarQueryParams, "type", r.type_, "form", "")
+	if r.timeInForce != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "timeInForce", r.timeInForce, "form", "")
+	}
+	if r.quantity != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "quantity", r.quantity, "form", "")
+	}
+	if r.price != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "price", r.price, "form", "")
+	}
+	if r.triggerPrice != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "triggerPrice", r.triggerPrice, "form", "")
+	}
+	if r.workingType != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "workingType", r.workingType, "form", "")
+	}
+	if r.priceMatch != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "priceMatch", r.priceMatch, "form", "")
+	}
+	if r.closePosition != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "closePosition", r.closePosition, "form", "")
+	}
+	if r.priceProtect != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "priceProtect", r.priceProtect, "form", "")
+	}
+	if r.reduceOnly != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "reduceOnly", r.reduceOnly, "form", "")
+	}
+	if r.activatePrice != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "activatePrice", r.activatePrice, "form", "")
+	}
+	if r.callbackRate != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "callbackRate", r.callbackRate, "form", "")
+	}
+	if r.clientAlgoId != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "clientAlgoId", r.clientAlgoId, "form", "")
+	}
+	if r.newOrderRespType != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "newOrderRespType", r.newOrderRespType, "form", "")
+	}
+	if r.selfTradePreventionMode != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "selfTradePreventionMode", r.selfTradePreventionMode, "form", "")
+	}
+	if r.recvWindow != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "recvWindow", r.recvWindow, "form", "")
+	}
+
+	resp, err := SendRequest[models.NewCmAlgoOrderResponse](
+		r.ctx,
+		localVarPath,
+		localVarHTTPMethod,
+		localVarQueryParams,
+		localVarBodyParameters,
+		a.client.cfg,
+		true,
+	)
+	if err != nil || resp == nil {
+		return nil, err
+	}
+
+	return resp, nil
+}
+
 type ApiNewCmConditionalOrderRequest struct {
 	ctx                 context.Context
 	ApiService          *TradeAPIService
@@ -3588,6 +4021,98 @@ func (a *TradeAPIService) QueryAllCmOrdersExecute(r ApiQueryAllCmOrdersRequest) 
 	return resp, nil
 }
 
+type ApiQueryAllCurrentCmOpenAlgoOrdersRequest struct {
+	ctx        context.Context
+	ApiService *TradeAPIService
+	algoType   *string
+	symbol     *string
+	algoId     *int64
+	recvWindow *int64
+}
+
+func (r ApiQueryAllCurrentCmOpenAlgoOrdersRequest) AlgoType(algoType string) ApiQueryAllCurrentCmOpenAlgoOrdersRequest {
+	r.algoType = &algoType
+	return r
+}
+
+func (r ApiQueryAllCurrentCmOpenAlgoOrdersRequest) Symbol(symbol string) ApiQueryAllCurrentCmOpenAlgoOrdersRequest {
+	r.symbol = &symbol
+	return r
+}
+
+func (r ApiQueryAllCurrentCmOpenAlgoOrdersRequest) AlgoId(algoId int64) ApiQueryAllCurrentCmOpenAlgoOrdersRequest {
+	r.algoId = &algoId
+	return r
+}
+
+func (r ApiQueryAllCurrentCmOpenAlgoOrdersRequest) RecvWindow(recvWindow int64) ApiQueryAllCurrentCmOpenAlgoOrdersRequest {
+	r.recvWindow = &recvWindow
+	return r
+}
+
+func (r ApiQueryAllCurrentCmOpenAlgoOrdersRequest) Execute() (*common.RestApiResponse[models.QueryAllCurrentCmOpenAlgoOrdersResponse], error) {
+	return r.ApiService.QueryAllCurrentCmOpenAlgoOrdersExecute(r)
+}
+
+/*
+QueryAllCurrentCmOpenAlgoOrders Query All Current CM Open Algo Orders (USER_DATA)
+Get /papi/v1/cm/algo/openAlgoOrders
+
+https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#query-all-current-cm-open-algo-orders
+
+@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+@param algoType -
+@param symbol -
+@param algoId -
+@param recvWindow -
+@return ApiQueryAllCurrentCmOpenAlgoOrdersRequest
+*/
+func (a *TradeAPIService) QueryAllCurrentCmOpenAlgoOrders(ctx context.Context) ApiQueryAllCurrentCmOpenAlgoOrdersRequest {
+	return ApiQueryAllCurrentCmOpenAlgoOrdersRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return QueryAllCurrentCmOpenAlgoOrdersResponse
+func (a *TradeAPIService) QueryAllCurrentCmOpenAlgoOrdersExecute(r ApiQueryAllCurrentCmOpenAlgoOrdersRequest) (*common.RestApiResponse[models.QueryAllCurrentCmOpenAlgoOrdersResponse], error) {
+	localVarHTTPMethod := http.MethodGet
+	localVarPath := a.client.cfg.BasePath + "/papi/v1/cm/algo/openAlgoOrders"
+
+	localVarQueryParams := url.Values{}
+	localVarBodyParameters := make(map[string]interface{})
+
+	if r.algoType != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "algoType", r.algoType, "form", "")
+	}
+	if r.symbol != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "symbol", r.symbol, "form", "")
+	}
+	if r.algoId != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "algoId", r.algoId, "form", "")
+	}
+	if r.recvWindow != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "recvWindow", r.recvWindow, "form", "")
+	}
+
+	resp, err := SendRequest[models.QueryAllCurrentCmOpenAlgoOrdersResponse](
+		r.ctx,
+		localVarPath,
+		localVarHTTPMethod,
+		localVarQueryParams,
+		localVarBodyParameters,
+		a.client.cfg,
+		true,
+	)
+	if err != nil || resp == nil {
+		return nil, err
+	}
+
+	return resp, nil
+}
+
 type ApiQueryAllCurrentCmOpenConditionalOrdersRequest struct {
 	ctx        context.Context
 	ApiService *TradeAPIService
@@ -4143,6 +4668,122 @@ func (a *TradeAPIService) QueryAllUmOrdersExecute(r ApiQueryAllUmOrdersRequest) 
 	return resp, nil
 }
 
+type ApiQueryCmAlgoOrderHistoryRequest struct {
+	ctx        context.Context
+	ApiService *TradeAPIService
+	symbol     *string
+	algoId     *int64
+	startTime  *int64
+	endTime    *int64
+	limit      *int64
+	recvWindow *int64
+}
+
+func (r ApiQueryCmAlgoOrderHistoryRequest) Symbol(symbol string) ApiQueryCmAlgoOrderHistoryRequest {
+	r.symbol = &symbol
+	return r
+}
+
+// Only return orders &gt;&#x3D; this algoId
+func (r ApiQueryCmAlgoOrderHistoryRequest) AlgoId(algoId int64) ApiQueryCmAlgoOrderHistoryRequest {
+	r.algoId = &algoId
+	return r
+}
+
+func (r ApiQueryCmAlgoOrderHistoryRequest) StartTime(startTime int64) ApiQueryCmAlgoOrderHistoryRequest {
+	r.startTime = &startTime
+	return r
+}
+
+func (r ApiQueryCmAlgoOrderHistoryRequest) EndTime(endTime int64) ApiQueryCmAlgoOrderHistoryRequest {
+	r.endTime = &endTime
+	return r
+}
+
+// Default 500; max 1000
+func (r ApiQueryCmAlgoOrderHistoryRequest) Limit(limit int64) ApiQueryCmAlgoOrderHistoryRequest {
+	r.limit = &limit
+	return r
+}
+
+func (r ApiQueryCmAlgoOrderHistoryRequest) RecvWindow(recvWindow int64) ApiQueryCmAlgoOrderHistoryRequest {
+	r.recvWindow = &recvWindow
+	return r
+}
+
+func (r ApiQueryCmAlgoOrderHistoryRequest) Execute() (*common.RestApiResponse[models.QueryCmAlgoOrderHistoryResponse], error) {
+	return r.ApiService.QueryCmAlgoOrderHistoryExecute(r)
+}
+
+/*
+QueryCmAlgoOrderHistory Query CM Algo Order History (USER_DATA)
+Get /papi/v1/cm/algo/allAlgoOrders
+
+https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#query-cm-algo-order-history
+
+@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+@param symbol -
+@param algoId -  Only return orders >= this algoId
+@param startTime -
+@param endTime -
+@param limit -  Default 500; max 1000
+@param recvWindow -
+@return ApiQueryCmAlgoOrderHistoryRequest
+*/
+func (a *TradeAPIService) QueryCmAlgoOrderHistory(ctx context.Context) ApiQueryCmAlgoOrderHistoryRequest {
+	return ApiQueryCmAlgoOrderHistoryRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return QueryCmAlgoOrderHistoryResponse
+func (a *TradeAPIService) QueryCmAlgoOrderHistoryExecute(r ApiQueryCmAlgoOrderHistoryRequest) (*common.RestApiResponse[models.QueryCmAlgoOrderHistoryResponse], error) {
+	localVarHTTPMethod := http.MethodGet
+	localVarPath := a.client.cfg.BasePath + "/papi/v1/cm/algo/allAlgoOrders"
+
+	localVarQueryParams := url.Values{}
+	localVarBodyParameters := make(map[string]interface{})
+
+	if r.symbol == nil {
+		return nil, common.ReportError("symbol is required and must be specified")
+	}
+
+	common.ParameterAddToHeaderOrQuery(localVarQueryParams, "symbol", r.symbol, "form", "")
+	if r.algoId != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "algoId", r.algoId, "form", "")
+	}
+	if r.startTime != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "startTime", r.startTime, "form", "")
+	}
+	if r.endTime != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "endTime", r.endTime, "form", "")
+	}
+	if r.limit != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	}
+	if r.recvWindow != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "recvWindow", r.recvWindow, "form", "")
+	}
+
+	resp, err := SendRequest[models.QueryCmAlgoOrderHistoryResponse](
+		r.ctx,
+		localVarPath,
+		localVarHTTPMethod,
+		localVarQueryParams,
+		localVarBodyParameters,
+		a.client.cfg,
+		true,
+	)
+	if err != nil || resp == nil {
+		return nil, err
+	}
+
+	return resp, nil
+}
+
 type ApiQueryCmConditionalOrderHistoryRequest struct {
 	ctx                 context.Context
 	ApiService          *TradeAPIService
@@ -4448,6 +5089,90 @@ func (a *TradeAPIService) QueryCmOrderExecute(r ApiQueryCmOrderRequest) (*common
 	}
 
 	resp, err := SendRequest[models.QueryCmOrderResponse](
+		r.ctx,
+		localVarPath,
+		localVarHTTPMethod,
+		localVarQueryParams,
+		localVarBodyParameters,
+		a.client.cfg,
+		true,
+	)
+	if err != nil || resp == nil {
+		return nil, err
+	}
+
+	return resp, nil
+}
+
+type ApiQueryCurrentCmOpenAlgoOrderRequest struct {
+	ctx          context.Context
+	ApiService   *TradeAPIService
+	algoId       *int64
+	clientAlgoId *string
+	recvWindow   *int64
+}
+
+// Algo order ID
+func (r ApiQueryCurrentCmOpenAlgoOrderRequest) AlgoId(algoId int64) ApiQueryCurrentCmOpenAlgoOrderRequest {
+	r.algoId = &algoId
+	return r
+}
+
+// Client algo order ID
+func (r ApiQueryCurrentCmOpenAlgoOrderRequest) ClientAlgoId(clientAlgoId string) ApiQueryCurrentCmOpenAlgoOrderRequest {
+	r.clientAlgoId = &clientAlgoId
+	return r
+}
+
+func (r ApiQueryCurrentCmOpenAlgoOrderRequest) RecvWindow(recvWindow int64) ApiQueryCurrentCmOpenAlgoOrderRequest {
+	r.recvWindow = &recvWindow
+	return r
+}
+
+func (r ApiQueryCurrentCmOpenAlgoOrderRequest) Execute() (*common.RestApiResponse[models.QueryCurrentCmOpenAlgoOrderResponse], error) {
+	return r.ApiService.QueryCurrentCmOpenAlgoOrderExecute(r)
+}
+
+/*
+QueryCurrentCmOpenAlgoOrder Query Current CM Open Algo Order (USER_DATA)
+Get /papi/v1/cm/algo/algoOrder
+
+https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#query-current-cm-open-algo-order
+
+@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+@param algoId -  Algo order ID
+@param clientAlgoId -  Client algo order ID
+@param recvWindow -
+@return ApiQueryCurrentCmOpenAlgoOrderRequest
+*/
+func (a *TradeAPIService) QueryCurrentCmOpenAlgoOrder(ctx context.Context) ApiQueryCurrentCmOpenAlgoOrderRequest {
+	return ApiQueryCurrentCmOpenAlgoOrderRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return QueryCurrentCmOpenAlgoOrderResponse
+func (a *TradeAPIService) QueryCurrentCmOpenAlgoOrderExecute(r ApiQueryCurrentCmOpenAlgoOrderRequest) (*common.RestApiResponse[models.QueryCurrentCmOpenAlgoOrderResponse], error) {
+	localVarHTTPMethod := http.MethodGet
+	localVarPath := a.client.cfg.BasePath + "/papi/v1/cm/algo/algoOrder"
+
+	localVarQueryParams := url.Values{}
+	localVarBodyParameters := make(map[string]interface{})
+
+	if r.algoId != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "algoId", r.algoId, "form", "")
+	}
+	if r.clientAlgoId != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "clientAlgoId", r.clientAlgoId, "form", "")
+	}
+	if r.recvWindow != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "recvWindow", r.recvWindow, "form", "")
+	}
+
+	resp, err := SendRequest[models.QueryCurrentCmOpenAlgoOrderResponse](
 		r.ctx,
 		localVarPath,
 		localVarHTTPMethod,
