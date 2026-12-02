@@ -20,7 +20,7 @@ func KeepaliveUserDataStreamV2() {
 	apiClient := client.NewBinanceMarginTradingClient(
 		client.WithRestAPI(configuration),
 	)
-	_, err := apiClient.RestApi.UserDataStreamAPI.KeepaliveUserDataStreamV2(context.Background()).ListenKey("listenKey_example").Execute()
+	_, err := apiClient.RestApi.UserDataStreamAPI.KeepaliveUserDataStreamV2(context.Background()).Execute()
 	if err != nil {
 		log.Println(err)
 		return

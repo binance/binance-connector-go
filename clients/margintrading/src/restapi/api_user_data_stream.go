@@ -181,12 +181,6 @@ func (a *UserDataStreamAPIService) KeepaliveUserDataStreamExecute(r ApiKeepalive
 type ApiKeepaliveUserDataStreamV2Request struct {
 	ctx        context.Context
 	ApiService *UserDataStreamAPIService
-	listenKey  *string
-}
-
-func (r ApiKeepaliveUserDataStreamV2Request) ListenKey(listenKey string) ApiKeepaliveUserDataStreamV2Request {
-	r.listenKey = &listenKey
-	return r
 }
 
 func (r ApiKeepaliveUserDataStreamV2Request) Execute() (struct{}, error) {
@@ -200,7 +194,6 @@ Put /sapi/v2/margin/listen-key
 https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/user-data-stream#keepalive-user-data-stream-v2
 
 @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-@param listenKey -
 @return ApiKeepaliveUserDataStreamV2Request
 */
 func (a *UserDataStreamAPIService) KeepaliveUserDataStreamV2(ctx context.Context) ApiKeepaliveUserDataStreamV2Request {
@@ -217,12 +210,6 @@ func (a *UserDataStreamAPIService) KeepaliveUserDataStreamV2Execute(r ApiKeepali
 
 	localVarQueryParams := url.Values{}
 	localVarBodyParameters := make(map[string]interface{})
-
-	if r.listenKey == nil {
-		return struct{}{}, common.ReportError("listenKey is required and must be specified")
-	}
-
-	common.ParameterAddToHeaderOrQuery(localVarQueryParams, "listenKey", r.listenKey, "form", "")
 
 	_, err := SendRequest[struct{}](
 		r.ctx,

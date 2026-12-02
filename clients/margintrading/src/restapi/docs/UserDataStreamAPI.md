@@ -194,7 +194,7 @@ No authorization required
 
 ## KeepaliveUserDataStreamV2
 
-> KeepaliveUserDataStreamV2(ctx).ListenKey(listenKey).Execute()
+> KeepaliveUserDataStreamV2(ctx).Execute()
 
 Keepalive User Data Stream V2 (USER_STREAM)
 
@@ -215,7 +215,6 @@ import (
 )
 
 func main() {
-	listenKey := "listenKey_example" // string | 
 
 	configuration := common.NewConfigurationRestAPI(
 		common.WithBasePath(common.SpotRestApiProdUrl),
@@ -224,7 +223,7 @@ func main() {
 	)
 	apiClient := models.NewBinanceMarginTradingClient(models.WithRestAPI(configuration))
 
-	 err := apiClient.RestApi.UserDataStreamAPI.KeepaliveUserDataStreamV2(context.Background()).ListenKey(listenKey).Execute()
+	 err := apiClient.RestApi.UserDataStreamAPI.KeepaliveUserDataStreamV2(context.Background()).Execute()
 	if err != nil {
 		log.Println(os.Stderr, "Error when calling `UserDataStreamAPI.KeepaliveUserDataStreamV2``: %v\n", err)
 		return
@@ -235,9 +234,7 @@ func main() {
 
 ### Path Parameters
 
-Name          | Type          | Description   | Notes
-------------- | ------------- | ------------- | -------------
- **listenKey** | **string** |  | 
+This endpoint does not need any parameter.
 
 ### Return type
 

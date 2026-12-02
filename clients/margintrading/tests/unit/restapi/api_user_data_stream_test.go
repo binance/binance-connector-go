@@ -164,7 +164,6 @@ func Test_binancemargintradingrestapi_UserDataStreamAPIService(t *testing.T) {
 
 		mockServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			require.Equal(t, "/sapi/v2/margin/listen-key", r.URL.Path)
-			require.Equal(t, "listenKey_example", r.URL.Query().Get("listenKey"))
 			w.Header().Set("Content-Type", "application/json")
 			_, _ = w.Write([]byte(`{}`))
 		}))
@@ -177,24 +176,8 @@ func Test_binancemargintradingrestapi_UserDataStreamAPIService(t *testing.T) {
 			client.WithRestAPI(configuration),
 		)
 
-		_, err := apiClient.RestApi.UserDataStreamAPI.KeepaliveUserDataStreamV2(context.Background()).ListenKey("listenKey_example").Execute()
-		require.NoError(t, err)
-	})
-
-	t.Run("Test UserDataStreamAPIService KeepaliveUserDataStreamV2 Missing Required Params", func(t *testing.T) {
-		mockServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {}))
-		defer mockServer.Close()
-
-		configuration := common.NewConfigurationRestAPI()
-		configuration.BasePath = mockServer.URL
-
-		apiClient := client.NewBinanceMarginTradingClient(
-			client.WithRestAPI(configuration),
-		)
-
 		_, err := apiClient.RestApi.UserDataStreamAPI.KeepaliveUserDataStreamV2(context.Background()).Execute()
-
-		require.Error(t, err)
+		require.NoError(t, err)
 	})
 
 	t.Run("Test UserDataStreamAPIService KeepaliveUserDataStreamV2 Server Error", func(t *testing.T) {
