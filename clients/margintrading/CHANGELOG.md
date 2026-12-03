@@ -1,5 +1,19 @@
 ### Changelog
 
+## 1.20.0 - 2026-12-03
+
+### Added (1)
+
+#### REST API
+
+- `queryCrossIsolatedMarginCapitalFlowV2()` (`GET /sapi/v2/margin/capital-flow`)
+
+### Changed (1)
+
+#### REST API
+
+- Added response schema `queryCrossIsolatedMarginCapitalFlowV2Response`
+
 ## 1.19.0 - 2026-12-02
 
 ### Changed (1)

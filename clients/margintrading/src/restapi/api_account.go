@@ -488,6 +488,139 @@ func (a *AccountAPIService) QueryCrossIsolatedMarginCapitalFlowExecute(r ApiQuer
 	return resp, nil
 }
 
+type ApiQueryCrossIsolatedMarginCapitalFlowV2Request struct {
+	ctx        context.Context
+	ApiService *AccountAPIService
+	asset      *string
+	symbol     *string
+	type_      *models.QueryCrossIsolatedMarginCapitalFlowTypeParameter
+	startTime  *int64
+	endTime    *int64
+	fromId     *int64
+	limit      *int64
+	recvWindow *int64
+}
+
+func (r ApiQueryCrossIsolatedMarginCapitalFlowV2Request) Asset(asset string) ApiQueryCrossIsolatedMarginCapitalFlowV2Request {
+	r.asset = &asset
+	return r
+}
+
+// Mandatory for Isolated data
+func (r ApiQueryCrossIsolatedMarginCapitalFlowV2Request) Symbol(symbol string) ApiQueryCrossIsolatedMarginCapitalFlowV2Request {
+	r.symbol = &symbol
+	return r
+}
+
+func (r ApiQueryCrossIsolatedMarginCapitalFlowV2Request) Type(type_ models.QueryCrossIsolatedMarginCapitalFlowTypeParameter) ApiQueryCrossIsolatedMarginCapitalFlowV2Request {
+	r.type_ = &type_
+	return r
+}
+
+func (r ApiQueryCrossIsolatedMarginCapitalFlowV2Request) StartTime(startTime int64) ApiQueryCrossIsolatedMarginCapitalFlowV2Request {
+	r.startTime = &startTime
+	return r
+}
+
+func (r ApiQueryCrossIsolatedMarginCapitalFlowV2Request) EndTime(endTime int64) ApiQueryCrossIsolatedMarginCapitalFlowV2Request {
+	r.endTime = &endTime
+	return r
+}
+
+func (r ApiQueryCrossIsolatedMarginCapitalFlowV2Request) FromId(fromId int64) ApiQueryCrossIsolatedMarginCapitalFlowV2Request {
+	r.fromId = &fromId
+	return r
+}
+
+func (r ApiQueryCrossIsolatedMarginCapitalFlowV2Request) Limit(limit int64) ApiQueryCrossIsolatedMarginCapitalFlowV2Request {
+	r.limit = &limit
+	return r
+}
+
+func (r ApiQueryCrossIsolatedMarginCapitalFlowV2Request) RecvWindow(recvWindow int64) ApiQueryCrossIsolatedMarginCapitalFlowV2Request {
+	r.recvWindow = &recvWindow
+	return r
+}
+
+func (r ApiQueryCrossIsolatedMarginCapitalFlowV2Request) Execute() (*common.RestApiResponse[models.QueryCrossIsolatedMarginCapitalFlowV2Response], error) {
+	return r.ApiService.QueryCrossIsolatedMarginCapitalFlowV2Execute(r)
+}
+
+/*
+QueryCrossIsolatedMarginCapitalFlowV2 Query Cross Isolated Margin Capital Flow V2 (USER_DATA)
+Get /sapi/v2/margin/capital-flow
+
+https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/account#query-cross-isolated-margin-capital-flow-v2
+
+@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+@param asset -
+@param symbol -  Mandatory for Isolated data
+@param type_ -
+@param startTime -
+@param endTime -
+@param fromId -
+@param limit -
+@param recvWindow -
+@return ApiQueryCrossIsolatedMarginCapitalFlowV2Request
+*/
+func (a *AccountAPIService) QueryCrossIsolatedMarginCapitalFlowV2(ctx context.Context) ApiQueryCrossIsolatedMarginCapitalFlowV2Request {
+	return ApiQueryCrossIsolatedMarginCapitalFlowV2Request{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return QueryCrossIsolatedMarginCapitalFlowV2Response
+func (a *AccountAPIService) QueryCrossIsolatedMarginCapitalFlowV2Execute(r ApiQueryCrossIsolatedMarginCapitalFlowV2Request) (*common.RestApiResponse[models.QueryCrossIsolatedMarginCapitalFlowV2Response], error) {
+	localVarHTTPMethod := http.MethodGet
+	localVarPath := a.client.cfg.BasePath + "/sapi/v2/margin/capital-flow"
+
+	localVarQueryParams := url.Values{}
+	localVarBodyParameters := make(map[string]interface{})
+
+	if r.asset != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "asset", r.asset, "form", "")
+	}
+	if r.symbol != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "symbol", r.symbol, "form", "")
+	}
+	if r.type_ != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "type", r.type_, "form", "")
+	}
+	if r.startTime != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "startTime", r.startTime, "form", "")
+	}
+	if r.endTime != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "endTime", r.endTime, "form", "")
+	}
+	if r.fromId != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "fromId", r.fromId, "form", "")
+	}
+	if r.limit != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	}
+	if r.recvWindow != nil {
+		common.ParameterAddToHeaderOrQuery(localVarQueryParams, "recvWindow", r.recvWindow, "form", "")
+	}
+
+	resp, err := SendRequest[models.QueryCrossIsolatedMarginCapitalFlowV2Response](
+		r.ctx,
+		localVarPath,
+		localVarHTTPMethod,
+		localVarQueryParams,
+		localVarBodyParameters,
+		a.client.cfg,
+		true,
+	)
+	if err != nil || resp == nil {
+		return nil, err
+	}
+
+	return resp, nil
+}
+
 type ApiQueryCrossMarginAccountDetailsRequest struct {
 	ctx        context.Context
 	ApiService *AccountAPIService

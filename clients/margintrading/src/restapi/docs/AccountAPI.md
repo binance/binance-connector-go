@@ -10,6 +10,7 @@ Method        | HTTP request  | Description
 [**GetBnbBurnStatus**](AccountAPI.md#GetBnbBurnStatus) | **Get** /sapi/v1/bnbBurn | Get BNB Burn Status (USER_DATA)
 [**GetSummaryOfMarginAccount**](AccountAPI.md#GetSummaryOfMarginAccount) | **Get** /sapi/v1/margin/tradeCoeff | Get Summary of Margin account (USER_DATA)
 [**QueryCrossIsolatedMarginCapitalFlow**](AccountAPI.md#QueryCrossIsolatedMarginCapitalFlow) | **Get** /sapi/v1/margin/capital-flow | Query Cross Isolated Margin Capital Flow (USER_DATA)
+[**QueryCrossIsolatedMarginCapitalFlowV2**](AccountAPI.md#QueryCrossIsolatedMarginCapitalFlowV2) | **Get** /sapi/v2/margin/capital-flow | Query Cross Isolated Margin Capital Flow V2 (USER_DATA)
 [**QueryCrossMarginAccountDetails**](AccountAPI.md#QueryCrossMarginAccountDetails) | **Get** /sapi/v1/margin/account | Query Cross Margin Account Details (USER_DATA)
 [**QueryCrossMarginFeeData**](AccountAPI.md#QueryCrossMarginFeeData) | **Get** /sapi/v1/margin/crossMarginData | Query Cross Margin Fee Data (USER_DATA)
 [**QueryEnabledIsolatedMarginAccountLimit**](AccountAPI.md#QueryEnabledIsolatedMarginAccountLimit) | **Get** /sapi/v1/margin/isolated/accountLimit | Query Enabled Isolated Margin Account Limit (USER_DATA)
@@ -431,6 +432,88 @@ Name          | Type          | Description   | Notes
 ### Return type
 
 [**QueryCrossIsolatedMarginCapitalFlowResponse**](QueryCrossIsolatedMarginCapitalFlowResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Accept**: application/json
+
+[[Back to README]](../../../README.md)
+
+
+## QueryCrossIsolatedMarginCapitalFlowV2
+
+> QueryCrossIsolatedMarginCapitalFlowV2Response QueryCrossIsolatedMarginCapitalFlowV2(ctx).Asset(asset).Symbol(symbol).Type(type_).StartTime(startTime).EndTime(endTime).FromId(fromId).Limit(limit).RecvWindow(recvWindow).Execute()
+
+Query Cross Isolated Margin Capital Flow V2 (USER_DATA)
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"log"
+	"os"
+
+	models "github.com/binance/binance-connector-go/clients/margintrading"
+	"github.com/binance/binance-connector-go/common/v2/common"
+)
+
+func main() {
+	asset := "USDT" // string |  (optional)
+	symbol := "BTCUSDT" // string | Mandatory for Isolated data (optional)
+	type_ := models.QueryCrossIsolatedMarginCapitalFlowTypeParameterTransfer // QueryCrossIsolatedMarginCapitalFlowTypeParameter |  (optional)
+	startTime := int64(1623319461670) // int64 |  (optional)
+	endTime := int64(1641782889000) // int64 |  (optional)
+	fromId := int64(1) // int64 |  (optional)
+	limit := int64(500) // int64 |  (optional)
+	recvWindow := int64(5000) // int64 |  (optional)
+
+	configuration := common.NewConfigurationRestAPI(
+		common.WithBasePath(common.SpotRestApiProdUrl),
+		common.WithApiKey("Your API Key"),
+		common.WithApiSecret("Your API Secret"),
+	)
+	apiClient := models.NewBinanceMarginTradingClient(models.WithRestAPI(configuration))
+
+	resp, err := apiClient.RestApi.AccountAPI.QueryCrossIsolatedMarginCapitalFlowV2(context.Background()).Asset(asset).Symbol(symbol).Type(type_).StartTime(startTime).EndTime(endTime).FromId(fromId).Limit(limit).RecvWindow(recvWindow).Execute()
+	if err != nil {
+		log.Println(os.Stderr, "Error when calling `AccountAPI.QueryCrossIsolatedMarginCapitalFlowV2``: %v\n", err)
+		return
+	}
+
+	// response from `QueryCrossIsolatedMarginCapitalFlowV2`: QueryCrossIsolatedMarginCapitalFlowV2Response
+	rateLimitsValue, _ := json.MarshalIndent(resp.RateLimits, "", "  ")
+	log.Printf("Rate limits: %s\n", string(rateLimitsValue))
+
+	dataValue, _ := json.MarshalIndent(resp.Data, "", "  ")
+	log.Printf("Response: %s\n", string(dataValue))
+}
+```
+
+### Path Parameters
+
+Name          | Type          | Description   | Notes
+------------- | ------------- | ------------- | -------------
+ **asset** | **string** |  | 
+ **symbol** | **string** | Mandatory for Isolated data | 
+ **type_** | [**QueryCrossIsolatedMarginCapitalFlowTypeParameter**](QueryCrossIsolatedMarginCapitalFlowTypeParameter.md) |  | 
+ **startTime** | **int64** |  | 
+ **endTime** | **int64** |  | 
+ **fromId** | **int64** |  | 
+ **limit** | **int64** |  | 
+ **recvWindow** | **int64** |  | 
+
+### Return type
+
+[**QueryCrossIsolatedMarginCapitalFlowV2Response**](QueryCrossIsolatedMarginCapitalFlowV2Response.md)
 
 ### Authorization
 
