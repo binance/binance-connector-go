@@ -22,8 +22,9 @@ type GetFlexibleLoanBorrowHistoryResponseRowsInner struct {
 	CollateralCoin          *string `json:"collateralCoin,omitempty"`
 	InitialCollateralAmount *string `json:"initialCollateralAmount,omitempty"`
 	BorrowTime              *int64  `json:"borrowTime,omitempty"`
-	Status                  *string `json:"status,omitempty"`
-	AdditionalProperties    map[string]interface{}
+	// SUCCESS, FAILED, PENDING
+	Status               *string `json:"status,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetFlexibleLoanBorrowHistoryResponseRowsInner GetFlexibleLoanBorrowHistoryResponseRowsInner

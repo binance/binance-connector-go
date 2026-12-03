@@ -6,7 +6,7 @@ Name         | Type          | Description.  | Notes
 ------------ | ------------- | ------------- | -------------
 **LoanCoin** | Pointer to **string** |  | [optional] 
 **CollateralCoin** | Pointer to **string** |  | [optional] 
-**Rate** | Pointer to **string** |  | [optional] 
+**Rate** | Pointer to **string** | rate of collateral coin/loan coin | [optional] 
 
 ## Methods
 

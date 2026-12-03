@@ -8,7 +8,7 @@ Name         | Type          | Description.  | Notes
 **LoanAmount** | Pointer to **string** |  | [optional] 
 **CollateralCoin** | Pointer to **string** |  | [optional] 
 **CollateralAmount** | Pointer to **string** |  | [optional] 
-**Status** | Pointer to **string** |  | [optional] 
+**Status** | Pointer to **string** | Succeeds, Failed, Processing | [optional] 
 
 ## Methods
 

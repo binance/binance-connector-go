@@ -597,7 +597,7 @@ func Test_binancecryptoloanrestapi_FlexibleRateAPIService(t *testing.T) {
 	t.Run("Test FlexibleRateAPIService GetFlexibleLoanLiquidationHistory Success", func(t *testing.T) {
 
 		var mockedJSON string
-		mockedJSON = `{"rows":[{"loanCoin":"BUSD","liquidationDebt":"10000","collateralCoin":"BNB","liquidationCollateralAmount":"123","returnCollateralAmount":"0.2","liquidationFee":"1.2","liquidationStartingPrice":"49.27565492","liquidationStartingTime":1575018510000,"status":"Liquidated"}],"total":1}`
+		mockedJSON = `{"rows":[{"loanCoin":"BUSD","liquidationDebt":"10000","collateralCoin":"BNB","liquidationCollateralAmount":"123","returnCollateralAmount":"0.2","liquidationFee":"1.2","liquidationFeeCoin":"USDT","liquidationStartingPrice":"49.27565492","liquidationStartingTime":1575018510000,"status":"Liquidated"}],"total":1}`
 		if mockedJSON == "" {
 			mockedJSON = `{}`
 		}

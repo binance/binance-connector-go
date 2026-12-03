@@ -23,10 +23,13 @@ type GetFlexibleLoanLiquidationHistoryResponseRowsInner struct {
 	LiquidationCollateralAmount *string `json:"liquidationCollateralAmount,omitempty"`
 	ReturnCollateralAmount      *string `json:"returnCollateralAmount,omitempty"`
 	LiquidationFee              *string `json:"liquidationFee,omitempty"`
-	LiquidationStartingPrice    *string `json:"liquidationStartingPrice,omitempty"`
-	LiquidationStartingTime     *int64  `json:"liquidationStartingTime,omitempty"`
-	Status                      *string `json:"status,omitempty"`
-	AdditionalProperties        map[string]interface{}
+	// Coin in which the liquidation fee is charged. USDT for liquidations from 2026-12-10 onward; the collateral coin for earlier records.
+	LiquidationFeeCoin       *string `json:"liquidationFeeCoin,omitempty"`
+	LiquidationStartingPrice *string `json:"liquidationStartingPrice,omitempty"`
+	LiquidationStartingTime  *int64  `json:"liquidationStartingTime,omitempty"`
+	// Liquidating
+	Status               *string `json:"status,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GetFlexibleLoanLiquidationHistoryResponseRowsInner GetFlexibleLoanLiquidationHistoryResponseRowsInner
@@ -240,6 +243,38 @@ func (o *GetFlexibleLoanLiquidationHistoryResponseRowsInner) SetLiquidationFee(v
 	o.LiquidationFee = &v
 }
 
+// GetLiquidationFeeCoin returns the LiquidationFeeCoin field value if set, zero value otherwise.
+func (o *GetFlexibleLoanLiquidationHistoryResponseRowsInner) GetLiquidationFeeCoin() string {
+	if o == nil || common.IsNil(o.LiquidationFeeCoin) {
+		var ret string
+		return ret
+	}
+	return *o.LiquidationFeeCoin
+}
+
+// GetLiquidationFeeCoinOk returns a tuple with the LiquidationFeeCoin field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetFlexibleLoanLiquidationHistoryResponseRowsInner) GetLiquidationFeeCoinOk() (*string, bool) {
+	if o == nil || common.IsNil(o.LiquidationFeeCoin) {
+		return nil, false
+	}
+	return o.LiquidationFeeCoin, true
+}
+
+// HasLiquidationFeeCoin returns a boolean if a field has been set.
+func (o *GetFlexibleLoanLiquidationHistoryResponseRowsInner) HasLiquidationFeeCoin() bool {
+	if o != nil && !common.IsNil(o.LiquidationFeeCoin) {
+		return true
+	}
+
+	return false
+}
+
+// SetLiquidationFeeCoin gets a reference to the given string and assigns it to the LiquidationFeeCoin field.
+func (o *GetFlexibleLoanLiquidationHistoryResponseRowsInner) SetLiquidationFeeCoin(v string) {
+	o.LiquidationFeeCoin = &v
+}
+
 // GetLiquidationStartingPrice returns the LiquidationStartingPrice field value if set, zero value otherwise.
 func (o *GetFlexibleLoanLiquidationHistoryResponseRowsInner) GetLiquidationStartingPrice() string {
 	if o == nil || common.IsNil(o.LiquidationStartingPrice) {
@@ -364,6 +399,9 @@ func (o GetFlexibleLoanLiquidationHistoryResponseRowsInner) ToMap() (map[string]
 	if !common.IsNil(o.LiquidationFee) {
 		toSerialize["liquidationFee"] = o.LiquidationFee
 	}
+	if !common.IsNil(o.LiquidationFeeCoin) {
+		toSerialize["liquidationFeeCoin"] = o.LiquidationFeeCoin
+	}
 	if !common.IsNil(o.LiquidationStartingPrice) {
 		toSerialize["liquidationStartingPrice"] = o.LiquidationStartingPrice
 	}
@@ -401,6 +439,7 @@ func (o *GetFlexibleLoanLiquidationHistoryResponseRowsInner) UnmarshalJSON(data 
 		delete(additionalProperties, "liquidationCollateralAmount")
 		delete(additionalProperties, "returnCollateralAmount")
 		delete(additionalProperties, "liquidationFee")
+		delete(additionalProperties, "liquidationFeeCoin")
 		delete(additionalProperties, "liquidationStartingPrice")
 		delete(additionalProperties, "liquidationStartingTime")
 		delete(additionalProperties, "status")

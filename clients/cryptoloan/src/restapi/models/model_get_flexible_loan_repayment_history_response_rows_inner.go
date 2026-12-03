@@ -17,10 +17,11 @@ var _ common.MappedNullable = &GetFlexibleLoanRepaymentHistoryResponseRowsInner{
 
 // GetFlexibleLoanRepaymentHistoryResponseRowsInner struct for GetFlexibleLoanRepaymentHistoryResponseRowsInner
 type GetFlexibleLoanRepaymentHistoryResponseRowsInner struct {
-	LoanCoin             *string `json:"loanCoin,omitempty"`
-	RepayAmount          *string `json:"repayAmount,omitempty"`
-	CollateralCoin       *string `json:"collateralCoin,omitempty"`
-	CollateralReturn     *string `json:"collateralReturn,omitempty"`
+	LoanCoin         *string `json:"loanCoin,omitempty"`
+	RepayAmount      *string `json:"repayAmount,omitempty"`
+	CollateralCoin   *string `json:"collateralCoin,omitempty"`
+	CollateralReturn *string `json:"collateralReturn,omitempty"`
+	// REPAID, REPAYING, FAILED
 	RepayStatus          *string `json:"repayStatus,omitempty"`
 	RepayTime            *int64  `json:"repayTime,omitempty"`
 	AdditionalProperties map[string]interface{}

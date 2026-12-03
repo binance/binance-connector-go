@@ -10,9 +10,10 @@ Name         | Type          | Description.  | Notes
 **LiquidationCollateralAmount** | Pointer to **string** |  | [optional] 
 **ReturnCollateralAmount** | Pointer to **string** |  | [optional] 
 **LiquidationFee** | Pointer to **string** |  | [optional] 
+**LiquidationFeeCoin** | Pointer to **string** | Coin in which the liquidation fee is charged. USDT for liquidations from 2026-12-10 onward; the collateral coin for earlier records. | [optional] 
 **LiquidationStartingPrice** | Pointer to **string** |  | [optional] 
 **LiquidationStartingTime** | Pointer to **int64** |  | [optional] 
-**Status** | Pointer to **string** |  | [optional] 
+**Status** | Pointer to **string** | Liquidating | [optional] 
 
 ## Methods
 
@@ -182,6 +183,31 @@ SetLiquidationFee sets LiquidationFee field to given value.
 `func (o *GetFlexibleLoanLiquidationHistoryResponseRowsInner) HasLiquidationFee() bool`
 
 HasLiquidationFee returns a boolean if a field has been set.
+
+### GetLiquidationFeeCoin
+
+`func (o *GetFlexibleLoanLiquidationHistoryResponseRowsInner) GetLiquidationFeeCoin() string`
+
+GetLiquidationFeeCoin returns the LiquidationFeeCoin field if non-nil, zero value otherwise.
+
+### GetLiquidationFeeCoinOk
+
+`func (o *GetFlexibleLoanLiquidationHistoryResponseRowsInner) GetLiquidationFeeCoinOk() (*string, bool)`
+
+GetLiquidationFeeCoinOk returns a tuple with the LiquidationFeeCoin field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLiquidationFeeCoin
+
+`func (o *GetFlexibleLoanLiquidationHistoryResponseRowsInner) SetLiquidationFeeCoin(v string)`
+
+SetLiquidationFeeCoin sets LiquidationFeeCoin field to given value.
+
+### HasLiquidationFeeCoin
+
+`func (o *GetFlexibleLoanLiquidationHistoryResponseRowsInner) HasLiquidationFeeCoin() bool`
+
+HasLiquidationFeeCoin returns a boolean if a field has been set.
 
 ### GetLiquidationStartingPrice
 

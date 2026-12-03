@@ -17,10 +17,11 @@ var _ common.MappedNullable = &FlexibleLoanBorrowResponse{}
 
 // FlexibleLoanBorrowResponse struct for FlexibleLoanBorrowResponse
 type FlexibleLoanBorrowResponse struct {
-	LoanCoin             *string `json:"loanCoin,omitempty"`
-	LoanAmount           *string `json:"loanAmount,omitempty"`
-	CollateralCoin       *string `json:"collateralCoin,omitempty"`
-	CollateralAmount     *string `json:"collateralAmount,omitempty"`
+	LoanCoin         *string `json:"loanCoin,omitempty"`
+	LoanAmount       *string `json:"loanAmount,omitempty"`
+	CollateralCoin   *string `json:"collateralCoin,omitempty"`
+	CollateralAmount *string `json:"collateralAmount,omitempty"`
+	// Succeeds, Failed, Processing
 	Status               *string `json:"status,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

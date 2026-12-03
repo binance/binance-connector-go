@@ -8,7 +8,7 @@ Name         | Type          | Description.  | Notes
 **RepayAmount** | Pointer to **string** |  | [optional] 
 **CollateralCoin** | Pointer to **string** |  | [optional] 
 **CollateralReturn** | Pointer to **string** |  | [optional] 
-**RepayStatus** | Pointer to **string** |  | [optional] 
+**RepayStatus** | Pointer to **string** | REPAID, REPAYING, FAILED | [optional] 
 **RepayTime** | Pointer to **int64** |  | [optional] 
 
 ## Methods

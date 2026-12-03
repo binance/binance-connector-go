@@ -17,8 +17,9 @@ var _ common.MappedNullable = &CheckCollateralRepayRateResponse{}
 
 // CheckCollateralRepayRateResponse struct for CheckCollateralRepayRateResponse
 type CheckCollateralRepayRateResponse struct {
-	LoanCoin             *string `json:"loanCoin,omitempty"`
-	CollateralCoin       *string `json:"collateralCoin,omitempty"`
+	LoanCoin       *string `json:"loanCoin,omitempty"`
+	CollateralCoin *string `json:"collateralCoin,omitempty"`
+	// rate of collateral coin/loan coin
 	Rate                 *string `json:"rate,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

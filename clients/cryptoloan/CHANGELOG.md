@@ -1,5 +1,19 @@
 ### Changelog
 
+## 1.14.1 - 2026-12-03
+
+### Changed (2)
+
+- Modified response for `getFlexibleLoanLiquidationHistory()` (`GET /sapi/v2/loan/flexible/liquidation/history`):
+  - `rows`.items: property `liquidationFeeCoin` added
+  - `rows`.items: item property `liquidationFeeCoin` added
+
+- Modified response field `rows`:
+  - items: property `liquidationFeeCoin` added
+  - items: item property `liquidationFeeCoin` added
+  - affected events:
+    - `getFlexibleLoanLiquidationHistoryResponse`
+
 ## 1.14.0 - 2026-10-23
 
 ### Changed (1)
