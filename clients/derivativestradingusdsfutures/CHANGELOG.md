@@ -1,5 +1,26 @@
 ### Changelog
 
+## 1.24.3 - 2026-12-03
+
+### Changed (3)
+
+#### REST API
+
+- Modified response for `tradingSchedule()` (`GET /fapi/v1/tradingSchedule`):
+  - `marketSchedules`: property `TW_EQUITY` added
+
+- Modified response field `marketSchedules`:
+  - property `TW_EQUITY` added
+  - affected events:
+    - `tradingScheduleResponse`
+
+#### WebSocket API
+
+- Modified parameter `timeInForce`:
+  - enum added: `GTX`, `GTD`
+  - affected methods:
+    - `newAlgoOrder()` (`algoOrder.place` method)
+
 ## 1.24.2 - 2026-11-24
 
 ### Changed (1)

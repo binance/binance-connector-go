@@ -22,6 +22,7 @@ type TradingScheduleResponseMarketSchedules struct {
 	KR_EQUITY            *TradingScheduleResponseMarketSchedulesKREQUITY  `json:"KR_EQUITY,omitempty"`
 	HK_EQUITY            *TradingScheduleResponseMarketSchedulesHKEQUITY  `json:"HK_EQUITY,omitempty"`
 	CN_EQUITY            *TradingScheduleResponseMarketSchedulesHKEQUITY  `json:"CN_EQUITY,omitempty"`
+	TW_EQUITY            *TradingScheduleResponseMarketSchedulesHKEQUITY  `json:"TW_EQUITY,omitempty"`
 	FX                   *TradingScheduleResponseMarketSchedulesFX        `json:"FX,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -205,6 +206,38 @@ func (o *TradingScheduleResponseMarketSchedules) SetCN_EQUITY(v TradingScheduleR
 	o.CN_EQUITY = &v
 }
 
+// GetTW_EQUITY returns the TW_EQUITY field value if set, zero value otherwise.
+func (o *TradingScheduleResponseMarketSchedules) GetTW_EQUITY() TradingScheduleResponseMarketSchedulesHKEQUITY {
+	if o == nil || common.IsNil(o.TW_EQUITY) {
+		var ret TradingScheduleResponseMarketSchedulesHKEQUITY
+		return ret
+	}
+	return *o.TW_EQUITY
+}
+
+// GetTW_EQUITYOk returns a tuple with the TW_EQUITY field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TradingScheduleResponseMarketSchedules) GetTW_EQUITYOk() (*TradingScheduleResponseMarketSchedulesHKEQUITY, bool) {
+	if o == nil || common.IsNil(o.TW_EQUITY) {
+		return nil, false
+	}
+	return o.TW_EQUITY, true
+}
+
+// HasTW_EQUITY returns a boolean if a field has been set.
+func (o *TradingScheduleResponseMarketSchedules) HasTW_EQUITY() bool {
+	if o != nil && !common.IsNil(o.TW_EQUITY) {
+		return true
+	}
+
+	return false
+}
+
+// SetTW_EQUITY gets a reference to the given TradingScheduleResponseMarketSchedulesHKEQUITY and assigns it to the TW_EQUITY field.
+func (o *TradingScheduleResponseMarketSchedules) SetTW_EQUITY(v TradingScheduleResponseMarketSchedulesHKEQUITY) {
+	o.TW_EQUITY = &v
+}
+
 // GetFX returns the FX field value if set, zero value otherwise.
 func (o *TradingScheduleResponseMarketSchedules) GetFX() TradingScheduleResponseMarketSchedulesFX {
 	if o == nil || common.IsNil(o.FX) {
@@ -262,6 +295,9 @@ func (o TradingScheduleResponseMarketSchedules) ToMap() (map[string]interface{},
 	if !common.IsNil(o.CN_EQUITY) {
 		toSerialize["CN_EQUITY"] = o.CN_EQUITY
 	}
+	if !common.IsNil(o.TW_EQUITY) {
+		toSerialize["TW_EQUITY"] = o.TW_EQUITY
+	}
 	if !common.IsNil(o.FX) {
 		toSerialize["FX"] = o.FX
 	}
@@ -292,6 +328,7 @@ func (o *TradingScheduleResponseMarketSchedules) UnmarshalJSON(data []byte) (err
 		delete(additionalProperties, "KR_EQUITY")
 		delete(additionalProperties, "HK_EQUITY")
 		delete(additionalProperties, "CN_EQUITY")
+		delete(additionalProperties, "TW_EQUITY")
 		delete(additionalProperties, "FX")
 		o.AdditionalProperties = additionalProperties
 	}

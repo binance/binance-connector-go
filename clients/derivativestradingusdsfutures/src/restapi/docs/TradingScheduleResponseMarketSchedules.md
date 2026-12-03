@@ -9,6 +9,7 @@ Name         | Type          | Description.  | Notes
 **KR_EQUITY** | Pointer to [**TradingScheduleResponseMarketSchedulesKREQUITY**](TradingScheduleResponseMarketSchedulesKREQUITY.md) |  | [optional] 
 **HK_EQUITY** | Pointer to [**TradingScheduleResponseMarketSchedulesHKEQUITY**](TradingScheduleResponseMarketSchedulesHKEQUITY.md) |  | [optional] 
 **CN_EQUITY** | Pointer to [**TradingScheduleResponseMarketSchedulesHKEQUITY**](TradingScheduleResponseMarketSchedulesHKEQUITY.md) |  | [optional] 
+**TW_EQUITY** | Pointer to [**TradingScheduleResponseMarketSchedulesHKEQUITY**](TradingScheduleResponseMarketSchedulesHKEQUITY.md) |  | [optional] 
 **FX** | Pointer to [**TradingScheduleResponseMarketSchedulesFX**](TradingScheduleResponseMarketSchedulesFX.md) |  | [optional] 
 
 ## Methods
@@ -154,6 +155,31 @@ SetCN_EQUITY sets CN_EQUITY field to given value.
 `func (o *TradingScheduleResponseMarketSchedules) HasCN_EQUITY() bool`
 
 HasCN_EQUITY returns a boolean if a field has been set.
+
+### GetTW_EQUITY
+
+`func (o *TradingScheduleResponseMarketSchedules) GetTW_EQUITY() TradingScheduleResponseMarketSchedulesHKEQUITY`
+
+GetTW_EQUITY returns the TW_EQUITY field if non-nil, zero value otherwise.
+
+### GetTW_EQUITYOk
+
+`func (o *TradingScheduleResponseMarketSchedules) GetTW_EQUITYOk() (*TradingScheduleResponseMarketSchedulesHKEQUITY, bool)`
+
+GetTW_EQUITYOk returns a tuple with the TW_EQUITY field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTW_EQUITY
+
+`func (o *TradingScheduleResponseMarketSchedules) SetTW_EQUITY(v TradingScheduleResponseMarketSchedulesHKEQUITY)`
+
+SetTW_EQUITY sets TW_EQUITY field to given value.
+
+### HasTW_EQUITY
+
+`func (o *TradingScheduleResponseMarketSchedules) HasTW_EQUITY() bool`
+
+HasTW_EQUITY returns a boolean if a field has been set.
 
 ### GetFX
 
