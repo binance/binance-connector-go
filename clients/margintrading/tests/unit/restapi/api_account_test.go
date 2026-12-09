@@ -434,7 +434,7 @@ func Test_binancemargintradingrestapi_AccountAPIService(t *testing.T) {
 	t.Run("Test AccountAPIService QueryCrossIsolatedMarginCapitalFlowV2 Success", func(t *testing.T) {
 
 		var mockedJSON string
-		mockedJSON = `[{"id":123456,"tranId":123123,"timestamp":1691116657000,"asset":"USDT","symbol":"BTCUSDT","type":"BORROW","amount":"101","note":"INSTITUTIONAL_LOAN_TRANSFER"}]`
+		mockedJSON = `{"rows":[{"id":123456,"tranId":123123,"timestamp":1691116657000,"asset":"USDT","symbol":"BTCUSDT","type":"BORROW","amount":"101","note":"INSTITUTIONAL_LOAN_TRANSFER"}],"nextFromId":198349527891}`
 		if mockedJSON == "" {
 			mockedJSON = `{}`
 		}

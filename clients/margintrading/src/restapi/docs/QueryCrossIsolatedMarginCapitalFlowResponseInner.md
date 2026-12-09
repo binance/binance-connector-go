@@ -11,7 +11,7 @@ Name         | Type          | Description.  | Notes
 **Symbol** | Pointer to **string** | symbol. | [optional] 
 **Type** | Pointer to **string** | type. | [optional] 
 **Amount** | Pointer to **string** | amount. | [optional] 
-**Note** | Pointer to **string** | note. | [optional] 
+**Note** | Pointer to **string** | Note. Only returned when applicable; absent otherwise. | [optional] 
 
 ## Methods
 

@@ -31,7 +31,7 @@ type QueryCrossIsolatedMarginCapitalFlowResponseInner struct {
 	Type *string `json:"type,omitempty"`
 	// amount.
 	Amount *string `json:"amount,omitempty"`
-	// note.
+	// Note. Only returned when applicable; absent otherwise.
 	Note                 *string `json:"note,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
