@@ -18,7 +18,7 @@ Name         | Type          | Description.  | Notes
 **Type** | Pointer to **string** | type. | [optional] 
 **Side** | Pointer to **string** | side. | [optional] 
 **SelfTradePreventionMode** | Pointer to **string** | self Trade Prevention Mode. | [optional] 
-**MarginBuyBorrowAmount** | Pointer to **int64** | margin Buy Borrow Amount. | [optional] 
+**MarginBuyBorrowAmount** | Pointer to **string** | margin Buy Borrow Amount. | [optional] 
 **MarginBuyBorrowAsset** | Pointer to **string** | margin Buy Borrow Asset. | [optional] 
 **Fills** | Pointer to [**[]MarginAccountNewOrderResponseFillsInner**](MarginAccountNewOrderResponseFillsInner.md) | fills list. | [optional] 
 
@@ -393,20 +393,20 @@ HasSelfTradePreventionMode returns a boolean if a field has been set.
 
 ### GetMarginBuyBorrowAmount
 
-`func (o *MarginAccountNewOrderResponse) GetMarginBuyBorrowAmount() int64`
+`func (o *MarginAccountNewOrderResponse) GetMarginBuyBorrowAmount() string`
 
 GetMarginBuyBorrowAmount returns the MarginBuyBorrowAmount field if non-nil, zero value otherwise.
 
 ### GetMarginBuyBorrowAmountOk
 
-`func (o *MarginAccountNewOrderResponse) GetMarginBuyBorrowAmountOk() (*int64, bool)`
+`func (o *MarginAccountNewOrderResponse) GetMarginBuyBorrowAmountOk() (*string, bool)`
 
 GetMarginBuyBorrowAmountOk returns a tuple with the MarginBuyBorrowAmount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMarginBuyBorrowAmount
 
-`func (o *MarginAccountNewOrderResponse) SetMarginBuyBorrowAmount(v int64)`
+`func (o *MarginAccountNewOrderResponse) SetMarginBuyBorrowAmount(v string)`
 
 SetMarginBuyBorrowAmount sets MarginBuyBorrowAmount field to given value.
 
